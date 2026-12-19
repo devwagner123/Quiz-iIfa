@@ -1,0 +1,65 @@
+/* Ifáorí v2 - tokens. Texto branco sobre qualquer fundo abaixo: contraste >= 4.5:1 (AA). */
+:root {
+  /* Marca: verde-mata profundo, amarelo-ouro, branco */
+  --verde-900: #06281d;
+  --verde-800: #0b3d2e;   /* fundo principal */
+  --verde-700: #11523d;   /* superfície */
+  --verde-600: #1a6a4f;   /* superfície elevada / borda */
+  --amarelo:   #ffd21f;   /* destaque; texto sobre ele: --verde-900 */
+  --amarelo-escuro: #c99a00;
+  --branco:    #ffffff;
+  --branco-72: rgba(255,255,255,.72);
+
+  /* Estados (todos com texto branco >= 4.5:1) */
+  --st-disponivel-bg: #11523d;  --st-disponivel-borda: #ffd21f;
+  --st-concluida-bg:  #1b7f4b;  --st-concluida-borda:  #7ddc9f;
+  --st-bloqueada-bg:  #3d4a44;  --st-bloqueada-borda:  #5f6d66;
+  --st-erro-bg:       #b3261e;  --st-erro-borda:       #ff8a80;
+  --st-acerto-bg:     #1b7f4b;  --st-acerto-borda:     #7ddc9f;
+
+  /* Anel do timer */
+  --timer-trilho: rgba(255,255,255,.18);
+  --timer-ok:     #ffd21f;
+  --timer-perigo: #ff5a4d;   /* últimos 3 s */
+  --timer-espessura: 8px;
+  --timer-tamanho: 72px;
+
+  /* Tipografia */
+  --fonte-titulo: "Cinzel", "Trajan Pro", Georgia, serif;
+  --fonte-texto:  "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-xs: 0.875rem;   /* 14 */
+  --fs-sm: 1rem;       /* 16 mínimo no celular */
+  --fs-md: 1.125rem;   /* 18 corpo */
+  --fs-lg: 1.375rem;   /* 22 alternativas */
+  --fs-xl: 1.75rem;    /* 28 máxima na pergunta */
+  --fs-2xl: 2.25rem;   /* 36 títulos de tela */
+  --fs-3xl: 3rem;      /* 48 resultado */
+  --lh-texto: 1.5;
+  --lh-titulo: 1.15;
+  --peso-texto: 500;
+  --peso-forte: 700;
+
+  /* Espaçamento (base 4) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --gutter: 16px;
+  --alvo-toque: 48px;   /* altura mínima de botões */
+
+  /* Raios e sombras */
+  --raio-sm: 8px; --raio-md: 14px; --raio-lg: 22px; --raio-pilula: 999px;
+  --sombra-1: 0 1px 2px rgba(0,0,0,.35);
+  --sombra-2: 0 6px 18px rgba(0,0,0,.4);
+  --sombra-foco: 0 0 0 3px var(--verde-900), 0 0 0 6px var(--amarelo);
+
+  /* Movimento */
+  --t-rapido: 120ms; --t-normal: 220ms;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-rapido: 0ms; --t-normal: 0ms; }
+}
+html { background: var(--verde-800); color: var(--branco); }
+body { margin: 0; background: var(--verde-800); color: var(--branco);
+  font-family: var(--fonte-texto); font-size: var(--fs-md); font-weight: var(--peso-texto); line-height: var(--lh-texto); }
+h1,h2,h3 { font-family: var(--fonte-titulo); line-height: var(--lh-titulo); letter-spacing: .02em; }
+:focus-visible { outline: none; box-shadow: var(--sombra-foco); }

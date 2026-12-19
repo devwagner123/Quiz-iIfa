@@ -1,0 +1,1622 @@
+{
+  "odus": [
+    {
+      "indice": 0,
+      "nome": "Eji-Ogbè",
+      "codigoBaba": "BABA EYIOGBE"
+    },
+    {
+      "indice": 1,
+      "nome": "Oyekú-Méjì",
+      "codigoBaba": "BABA OYEKUN"
+    },
+    {
+      "indice": 2,
+      "nome": "Ìwòrì-Méjì",
+      "codigoBaba": "BABA IWORI"
+    },
+    {
+      "indice": 3,
+      "nome": "Òdí-Méjì",
+      "codigoBaba": "BABA ODI MEJI"
+    },
+    {
+      "indice": 4,
+      "nome": "Ìròsùn-Méjì",
+      "codigoBaba": "BABA IROSUN"
+    },
+    {
+      "indice": 5,
+      "nome": "Owónrín-Méjì",
+      "codigoBaba": "BABA OJUANI"
+    },
+    {
+      "indice": 6,
+      "nome": "Òbàrà-Méjì",
+      "codigoBaba": "BABA OBARA"
+    },
+    {
+      "indice": 7,
+      "nome": "Òkànràn-Méjì",
+      "codigoBaba": "BABA OKANA"
+    },
+    {
+      "indice": 8,
+      "nome": "Ògúndá-Méjì",
+      "codigoBaba": "BABA OGUNDA"
+    },
+    {
+      "indice": 9,
+      "nome": "Òsá-Méjì",
+      "codigoBaba": "BABA OSÁ"
+    },
+    {
+      "indice": 10,
+      "nome": "Ìká-Méjì",
+      "codigoBaba": "BABA IKA"
+    },
+    {
+      "indice": 11,
+      "nome": "Òtúrúpòn-Méjì",
+      "codigoBaba": "BABA OTRUPON"
+    },
+    {
+      "indice": 12,
+      "nome": "Òtúrá-Méjì",
+      "codigoBaba": "BABA OTURA"
+    },
+    {
+      "indice": 13,
+      "nome": "Ìrètè-Méjì",
+      "codigoBaba": "BABA IRETE"
+    },
+    {
+      "indice": 14,
+      "nome": "Òsé-Méjì",
+      "codigoBaba": "BABA OSHE"
+    },
+    {
+      "indice": 15,
+      "nome": "Òfún-Méjì",
+      "codigoBaba": "BABA OFUN"
+    }
+  ],
+  "questoes": [
+    {
+      "id": 1,
+      "odu": 0,
+      "codigo": "BABA EYIOGBE",
+      "texto": "O escalão de Ifá leva a cada Awó ao sítio que lhe corresponde por seus méritos e atitudes."
+    },
+    {
+      "id": 2,
+      "odu": 0,
+      "codigo": "OGBE YEKUN",
+      "texto": "O Awó domina o gênio para não perder."
+    },
+    {
+      "id": 3,
+      "odu": 0,
+      "codigo": "OGBE WEÑE",
+      "texto": "O Awó respeita às mulheres alheias."
+    },
+    {
+      "id": 4,
+      "odu": 0,
+      "codigo": "OGBE DI",
+      "texto": "O Awó deve cumprir sua palavra."
+    },
+    {
+      "id": 5,
+      "odu": 0,
+      "codigo": "OGBE ROSO",
+      "texto": "Por muito que o Awó tampe suas coisas sempre se saberá; pois, Orunmila vê todo mundo e ninguém o vê."
+    },
+    {
+      "id": 6,
+      "odu": 0,
+      "codigo": "OGBE JUANI",
+      "texto": "O Awó cuida sua casa antes que a alheia."
+    },
+    {
+      "id": 7,
+      "odu": 0,
+      "codigo": "OGBE BARA",
+      "texto": "A boa forma sempre triunfa."
+    },
+    {
+      "id": 8,
+      "odu": 0,
+      "codigo": "OGBE KANA",
+      "texto": "A risada de hoje será o pranto de amanhã."
+    },
+    {
+      "id": 9,
+      "odu": 0,
+      "codigo": "OGBE YONO",
+      "texto": "Com violência não resolve nada, a soberba ao final custa a vida."
+    },
+    {
+      "id": 10,
+      "odu": 0,
+      "codigo": "OGBE SÁ",
+      "texto": "O Awó sempre fará as coisas completas."
+    },
+    {
+      "id": 11,
+      "odu": 0,
+      "codigo": "OGBE KA",
+      "texto": "O Awó deve ser moderado para todas as suas coisas; pois, todos os excessos são maus."
+    },
+    {
+      "id": 12,
+      "odu": 0,
+      "codigo": "OGBE TUMAKO",
+      "texto": "O Awó respeita o que faz cada qual; pois, cada Awó é rei em sua terra."
+    },
+    {
+      "id": 13,
+      "odu": 0,
+      "codigo": "OGBE TUA",
+      "texto": "O Awó sempre saberá diferenciar a lama da areia."
+    },
+    {
+      "id": 14,
+      "odu": 0,
+      "codigo": "OGBE ATE",
+      "texto": "Orunmila sempre faz algo pelas mulheres."
+    },
+    {
+      "id": 15,
+      "odu": 0,
+      "codigo": "OGBE SHE",
+      "texto": "O Awó nunca se apressa para não fracassar."
+    },
+    {
+      "id": 16,
+      "odu": 0,
+      "codigo": "OGBE FUN",
+      "texto": "Segundo o Awó se cuide, assim viverá."
+    },
+    {
+      "id": 17,
+      "odu": 1,
+      "codigo": "BABA OYEKUN",
+      "texto": "Os maiores autorizam aos menores, como operários e lhes dão seu visto bom."
+    },
+    {
+      "id": 18,
+      "odu": 1,
+      "codigo": "OYEKUN NILOGBE",
+      "texto": "O Awó nunca diz mentiras porque Olofin está escutando."
+    },
+    {
+      "id": 19,
+      "odu": 1,
+      "codigo": "OYEKUN PITI",
+      "texto": "O Awó não repete o que ouve, e não fala o que vê."
+    },
+    {
+      "id": 20,
+      "odu": 1,
+      "codigo": "OYEKUN DI",
+      "texto": "Ao Awó, embora resolva, nunca o agradecem."
+    },
+    {
+      "id": 21,
+      "odu": 1,
+      "codigo": "OYEKUN BIROSO",
+      "texto": "O Awó deve evitar os desgostos, as enfermidades e a escassez."
+    },
+    {
+      "id": 22,
+      "odu": 1,
+      "codigo": "OYEKUN JUANI",
+      "texto": "O Awó não regula esforços para conseguir o que acredita ser o melhor para sua vida, embora possa lhe custar a vida."
+    },
+    {
+      "id": 23,
+      "odu": 1,
+      "codigo": "OYEKUN BARA",
+      "texto": "O Awó obtém seus desejos com astúcia e habilidade, nunca com a força bruta."
+    },
+    {
+      "id": 24,
+      "odu": 1,
+      "codigo": "OYEKUN KANA",
+      "texto": "O Awó evita as relações religiosas com pessoas próximas."
+    },
+    {
+      "id": 25,
+      "odu": 1,
+      "codigo": "OYEKUN TEKUNDA",
+      "texto": "O Awó nunca deixa o certo pelo duvidoso."
+    },
+    {
+      "id": 26,
+      "odu": 1,
+      "codigo": "OYEKUN RIKUSA",
+      "texto": "O Awó não vive pela metade com ninguém."
+    },
+    {
+      "id": 27,
+      "odu": 1,
+      "codigo": "OYEKUN BIKA",
+      "texto": "Mais vale muitos poucos, que poucos muitos."
+    },
+    {
+      "id": 28,
+      "odu": 1,
+      "codigo": "OYEKUN BATRUPON",
+      "texto": "O Awó se ocupa de Ifá, para que o considerem como Awó."
+    },
+    {
+      "id": 29,
+      "odu": 1,
+      "codigo": "OYEKUN TESIA",
+      "texto": "Sempre haverá quem faça passar a uma pessoa, o que esse alguém fez passar com outros."
+    },
+    {
+      "id": 30,
+      "odu": 1,
+      "codigo": "OYEKUN BIRETE",
+      "texto": "O Awó não pega o que não é dele."
+    },
+    {
+      "id": 31,
+      "odu": 1,
+      "codigo": "OYEKUN PAKIOSHE",
+      "texto": "Os grandes Obases rogam à Olofin pelos grandes que caíram."
+    },
+    {
+      "id": 32,
+      "odu": 1,
+      "codigo": "OYEKUN BERDURA",
+      "texto": "Mais vale um coração limpo do que todo o ouro do mundo."
+    },
+    {
+      "id": 33,
+      "odu": 2,
+      "codigo": "BABA IWORI",
+      "texto": "O Awó analisa os fatos, as coisas e aplicará a lógica."
+    },
+    {
+      "id": 34,
+      "odu": 2,
+      "codigo": "IWORI BOGBE",
+      "texto": "O Awó não põe em dúvida a palavra de Ifá."
+    },
+    {
+      "id": 35,
+      "odu": 2,
+      "codigo": "IWORI YEKUN",
+      "texto": "O que se vê não se fala."
+    },
+    {
+      "id": 36,
+      "odu": 2,
+      "codigo": "IWORI ODI",
+      "texto": "O Awó nunca menospreza ninguém."
+    },
+    {
+      "id": 37,
+      "odu": 2,
+      "codigo": "IWORI KOSO",
+      "texto": "Ao Awó o acompanham os quatro Eguns, das quatro posições do mundo."
+    },
+    {
+      "id": 38,
+      "odu": 2,
+      "codigo": "IWORI JUANI",
+      "texto": "O Awó, embora tudo saiba, não menospreza aos pobres."
+    },
+    {
+      "id": 39,
+      "odu": 2,
+      "codigo": "IWORI OBERE",
+      "texto": "O Awó deve ter caráter e prudência, para localizar cada qual em seu posto, para que viva com decoro e sua casa não seja um desastre."
+    },
+    {
+      "id": 40,
+      "odu": 2,
+      "codigo": "IWORI KANA",
+      "texto": "O Awó respeita todas as religiões."
+    },
+    {
+      "id": 41,
+      "odu": 2,
+      "codigo": "IWORI OGUNDA",
+      "texto": "O Awó evita se atrasar."
+    },
+    {
+      "id": 42,
+      "odu": 2,
+      "codigo": "IWORI BOSÁ",
+      "texto": "O Awó não come comidas com excessos de sal."
+    },
+    {
+      "id": 43,
+      "odu": 2,
+      "codigo": "IWORI BOKA",
+      "texto": "O Awó se cuida com as mulheres de seus amigos, para que não levantem falsos testemunhos."
+    },
+    {
+      "id": 44,
+      "odu": 2,
+      "codigo": "IWORI BATRUPON",
+      "texto": "Os Awó devem se ajudar mutuamente."
+    },
+    {
+      "id": 45,
+      "odu": 2,
+      "codigo": "IWORI TURALE",
+      "texto": "O Awó deve falar pouco para que não fracasse."
+    },
+    {
+      "id": 46,
+      "odu": 2,
+      "codigo": "IWORI BIRETE",
+      "texto": "O Awó faz missa espiritual aos seus mortos."
+    },
+    {
+      "id": 47,
+      "odu": 2,
+      "codigo": "IWORI BOSHE",
+      "texto": "O Awó não cria filhos malcriados e nem consentidos, para que não se percam."
+    },
+    {
+      "id": 48,
+      "odu": 2,
+      "codigo": "IWORI BOFUN",
+      "texto": "Orunmila prova sempre ao Awó, para ver se sabe."
+    },
+    {
+      "id": 49,
+      "odu": 3,
+      "codigo": "BABA ODI MEJI",
+      "texto": "A sorte do Awó está em sua casa."
+    },
+    {
+      "id": 50,
+      "odu": 3,
+      "codigo": "ERDIBRE",
+      "texto": "O Awó escreve tudo, para estudar depois."
+    },
+    {
+      "id": 51,
+      "odu": 3,
+      "codigo": "ODI YEKU",
+      "texto": "Para governar, terá que ter cabelos brancos (canas)."
+    },
+    {
+      "id": 52,
+      "odu": 3,
+      "codigo": "ODI ORO",
+      "texto": "O Awó não arranca ervas depois das seis da tarde."
+    },
+    {
+      "id": 53,
+      "odu": 3,
+      "codigo": "ODI ROSUN",
+      "texto": "O Awó quando tem guerra não dorme."
+    },
+    {
+      "id": 54,
+      "odu": 3,
+      "codigo": "ODI MONI",
+      "texto": "O sacrifício de hoje será o bem-estar de amanhã."
+    },
+    {
+      "id": 55,
+      "odu": 3,
+      "codigo": "ODI BARA",
+      "texto": "A sombra da consciência persegue os assassinos."
+    },
+    {
+      "id": 56,
+      "odu": 3,
+      "codigo": "ODI KANA",
+      "texto": "O Awó respeita a palavra do Oriaté."
+    },
+    {
+      "id": 57,
+      "odu": 3,
+      "codigo": "ODI OGUNDA",
+      "texto": "O Awó não faz Ifá em ninguém, sem o consentimento do seu Anjo da Guarda."
+    },
+    {
+      "id": 58,
+      "odu": 3,
+      "codigo": "ODI SÁ",
+      "texto": "O Awó toca tambor ao seu Anjo da Guarda."
+    },
+    {
+      "id": 59,
+      "odu": 3,
+      "codigo": "ODI KA",
+      "texto": "Na terra não há justiça divina."
+    },
+    {
+      "id": 60,
+      "odu": 3,
+      "codigo": "ODI TRUPON",
+      "texto": "Do outro mundo fiscalizam os atos deste mundo."
+    },
+    {
+      "id": 61,
+      "odu": 3,
+      "codigo": "ODI TAURO",
+      "texto": "O Awó deve tomar cuidado, e não deixe que o desenfreio sexual o leve a viver com um afilhado ou afilhada."
+    },
+    {
+      "id": 62,
+      "odu": 3,
+      "codigo": "ODI LEKE",
+      "texto": "O Awó deve cuidar-se do que fala, para que não busque problemas."
+    },
+    {
+      "id": 63,
+      "odu": 3,
+      "codigo": "ODI SHE",
+      "texto": "O Awó vive com mulheres religiosas."
+    },
+    {
+      "id": 64,
+      "odu": 3,
+      "codigo": "ODI FUMBO",
+      "texto": "O Awó ganha quando é obediente."
+    },
+    {
+      "id": 65,
+      "odu": 4,
+      "codigo": "BABA IROSUN",
+      "texto": "O Awó cuida de sua coroa; pois, é um rei."
+    },
+    {
+      "id": 66,
+      "odu": 4,
+      "codigo": "IROSO UMBO",
+      "texto": "O Awó deve cuidar de seu aspecto físico e postural."
+    },
+    {
+      "id": 67,
+      "odu": 4,
+      "codigo": "IROSO MATELEKUN",
+      "texto": "Na casa do Awó, não deve haver escândalos."
+    },
+    {
+      "id": 68,
+      "odu": 4,
+      "codigo": "IROSO WORI",
+      "texto": "O Awó deve se impor às dificuldades."
+    },
+    {
+      "id": 69,
+      "odu": 4,
+      "codigo": "IROSO ODI",
+      "texto": "O Awó não pega o que não lhe pertence."
+    },
+    {
+      "id": 70,
+      "odu": 4,
+      "codigo": "IROSO JUANI",
+      "texto": "O Awó nunca discute por mulheres."
+    },
+    {
+      "id": 71,
+      "odu": 4,
+      "codigo": "IROSO GAN",
+      "texto": "O Awó se manterá atualizado, para que não perca seu governo."
+    },
+    {
+      "id": 72,
+      "odu": 4,
+      "codigo": "IROSO KALU",
+      "texto": "O Awó deve interpretar Ifá, e ensinar ao que não sabe."
+    },
+    {
+      "id": 73,
+      "odu": 4,
+      "codigo": "IROSO TOLDA",
+      "texto": "O Awó não se ilude."
+    },
+    {
+      "id": 74,
+      "odu": 4,
+      "codigo": "IROSO SÁ",
+      "texto": "O Awó recebe seu Kuanaldo, para que funde seu povo."
+    },
+    {
+      "id": 75,
+      "odu": 4,
+      "codigo": "IROSO KA",
+      "texto": "O Awó sempre cuidará de Oshún."
+    },
+    {
+      "id": 76,
+      "odu": 4,
+      "codigo": "IROSO BATRUPON",
+      "texto": "O Awó não levanta a mão às mulheres, só tranquilidade e segurança para as suas coisas."
+    },
+    {
+      "id": 77,
+      "odu": 4,
+      "codigo": "IROSO TUALARA",
+      "texto": "O Awó não gasta, em outras coisas, o dinheiro das consagrações."
+    },
+    {
+      "id": 78,
+      "odu": 4,
+      "codigo": "IROSO ATE",
+      "texto": "O Awó nunca tratará de se impor."
+    },
+    {
+      "id": 79,
+      "odu": 4,
+      "codigo": "IROSO SHE",
+      "texto": "O Awó não faz o que não lhe corresponde."
+    },
+    {
+      "id": 80,
+      "odu": 4,
+      "codigo": "IROSO FUMBO",
+      "texto": "O Awó não tem vícios, para que não se esqueça de Ifá."
+    },
+    {
+      "id": 81,
+      "odu": 5,
+      "codigo": "BABA OJUANI",
+      "texto": "Nem o Olúo e nem o Oyugbona açoitarão ao afilhado."
+    },
+    {
+      "id": 82,
+      "odu": 5,
+      "codigo": "OJUANI SHORBE",
+      "texto": "O dinheiro não é tudo na vida."
+    },
+    {
+      "id": 83,
+      "odu": 5,
+      "codigo": "OJUANI YEKUN",
+      "texto": "Olofin prova a bondade do Awó."
+    },
+    {
+      "id": 84,
+      "odu": 5,
+      "codigo": "OJUANI TANSHELA",
+      "texto": "O Awó se perde na avareza."
+    },
+    {
+      "id": 85,
+      "odu": 5,
+      "codigo": "OJUANI SHEDI",
+      "texto": "O Awó não promete o que não pode cumprir."
+    },
+    {
+      "id": 86,
+      "odu": 5,
+      "codigo": "OJUANI HERMOSO",
+      "texto": "O Awó sabe o que foi até hoje, mas não o que será amanhã."
+    },
+    {
+      "id": 87,
+      "odu": 5,
+      "codigo": "OJUANI OBARA",
+      "texto": "Os irmãos se unem para que possam vencer."
+    },
+    {
+      "id": 88,
+      "odu": 5,
+      "codigo": "OJUANI POKON",
+      "texto": "O Awó não permite que seus impulsos o arrastem."
+    },
+    {
+      "id": 89,
+      "odu": 5,
+      "codigo": "OJUANI OGUNDA",
+      "texto": "O Awó que não olhe para frente, atrás fica."
+    },
+    {
+      "id": 90,
+      "odu": 5,
+      "codigo": "OJUANI BOSASO",
+      "texto": "O Awó lava as mãos antes de comer, para que sua própria bruxaria não lhe faça mal."
+    },
+    {
+      "id": 91,
+      "odu": 5,
+      "codigo": "OJUANI BOKA",
+      "texto": "O Irê do Awó é ter convidados a comer."
+    },
+    {
+      "id": 92,
+      "odu": 5,
+      "codigo": "OJUANI BATRUPON",
+      "texto": "O Awó não atropela ninguém."
+    },
+    {
+      "id": 93,
+      "odu": 5,
+      "codigo": "OJUANI ALAKENTU",
+      "texto": "O Awó deve manter seus princípios para que tenha bom fim."
+    },
+    {
+      "id": 94,
+      "odu": 5,
+      "codigo": "OJUANI BIRETE",
+      "texto": "Os que hoje são seus maiores aduladores e amigos, quando você cair, serão seus piores inimigos."
+    },
+    {
+      "id": 95,
+      "odu": 5,
+      "codigo": "OJUANI BOSHE",
+      "texto": "O Awó atua por decisão própria, e não por influências de ninguém."
+    },
+    {
+      "id": 96,
+      "odu": 5,
+      "codigo": "OJUANI BOFUN",
+      "texto": "O Awó não faz o que não tem potestade para fazer."
+    },
+    {
+      "id": 97,
+      "odu": 6,
+      "codigo": "BABA OBARA",
+      "texto": "O Awó não se compromete, porque os compromissos se voltam contra ele."
+    },
+    {
+      "id": 98,
+      "odu": 6,
+      "codigo": "OBARA BOGBE",
+      "texto": "Ninguém sabe o que tem, até que perca."
+    },
+    {
+      "id": 99,
+      "odu": 6,
+      "codigo": "OBARA YEKU",
+      "texto": "O Awó se supera, para desempenhar sua sabedoria."
+    },
+    {
+      "id": 100,
+      "odu": 6,
+      "codigo": "OBARA WEREKO",
+      "texto": "Para chegar a ser grande terá que acontecer diferentes etapas."
+    },
+    {
+      "id": 101,
+      "odu": 6,
+      "codigo": "OBARA DILA",
+      "texto": "O Awó faz Ebbó com a letra do ano."
+    },
+    {
+      "id": 102,
+      "odu": 6,
+      "codigo": "OBARA KOSO",
+      "texto": "Os reis também necessitam seu conselho."
+    },
+    {
+      "id": 103,
+      "odu": 6,
+      "codigo": "OBARA JUANI",
+      "texto": "O Awó nunca deve pensar que sabe muito, sempre haverá alguém que saiba um pouco mais."
+    },
+    {
+      "id": 104,
+      "odu": 6,
+      "codigo": "OBARA KANA",
+      "texto": "O Awó deve saber com quem anda; pois, uma má companhia pode lhe ocasionar transtornos."
+    },
+    {
+      "id": 105,
+      "odu": 6,
+      "codigo": "OBARA GUNA",
+      "texto": "O Awó se faz necessário para poder triunfar."
+    },
+    {
+      "id": 106,
+      "odu": 6,
+      "codigo": "OBARA SÁ",
+      "texto": "O Awó não se descuida, para que seus inimigos não consigam vencê-lo."
+    },
+    {
+      "id": 107,
+      "odu": 6,
+      "codigo": "OBARA KASIKA",
+      "texto": "O Awó não se envaidece para que Olofin não o amaldiçoe."
+    },
+    {
+      "id": 108,
+      "odu": 6,
+      "codigo": "OBARA TRUPON",
+      "texto": "O Awó não faz mal a ninguém."
+    },
+    {
+      "id": 109,
+      "odu": 6,
+      "codigo": "OBARA KUSHIYO",
+      "texto": "As grandes adversidades endurecem a vida e o caráter do Awó."
+    },
+    {
+      "id": 110,
+      "odu": 6,
+      "codigo": "OBARA KETE",
+      "texto": "O Awó não ouve intrigas para evitar desgostos."
+    },
+    {
+      "id": 111,
+      "odu": 6,
+      "codigo": "OBARA MOROSHE",
+      "texto": "O aprendiz aprende, observando seus maestros."
+    },
+    {
+      "id": 112,
+      "odu": 6,
+      "codigo": "OBARA FUN",
+      "texto": "O Awó nunca discute por dinheiro."
+    },
+    {
+      "id": 113,
+      "odu": 7,
+      "codigo": "BABA OKANA",
+      "texto": "Elewá sempre consente aos Babalawo."
+    },
+    {
+      "id": 114,
+      "odu": 7,
+      "codigo": "OKANA SORDE",
+      "texto": "O que se sabe, não se pergunta."
+    },
+    {
+      "id": 115,
+      "odu": 7,
+      "codigo": "OKANA YEKU",
+      "texto": "Todos os pactos do Awó são arquivados no céu."
+    },
+    {
+      "id": 116,
+      "odu": 7,
+      "codigo": "OKANA JIO",
+      "texto": "Elewá é o banqueiro dos Awós."
+    },
+    {
+      "id": 117,
+      "odu": 7,
+      "codigo": "OKANA DI",
+      "texto": "O Awó se identifica com seus Eguns, para que estes o salvem diariamente."
+    },
+    {
+      "id": 118,
+      "odu": 7,
+      "codigo": "OKANA ROSO",
+      "texto": "O Awó não dispõe, em terra de outro Awó."
+    },
+    {
+      "id": 119,
+      "odu": 7,
+      "codigo": "OKANA JUANI",
+      "texto": "O Awó não fala o que vai fazer, para que o possa fazer."
+    },
+    {
+      "id": 120,
+      "odu": 7,
+      "codigo": "OKANA BARA",
+      "texto": "O Awó estuda e se prepara para a vida."
+    },
+    {
+      "id": 121,
+      "odu": 7,
+      "codigo": "OKANA KAKUIN",
+      "texto": "O Gandido não briga com o cozinheiro."
+    },
+    {
+      "id": 122,
+      "odu": 7,
+      "codigo": "OKANA SÁ",
+      "texto": "O Awó não se molha com água de chuva, porque lhe faz esquecer as coisas."
+    },
+    {
+      "id": 123,
+      "odu": 7,
+      "codigo": "OKANA KA",
+      "texto": "Quem mal faz e bem não faz, para si o faz."
+    },
+    {
+      "id": 124,
+      "odu": 7,
+      "codigo": "OKANA TRUPON",
+      "texto": "Orunmila é o secretário de Olofin."
+    },
+    {
+      "id": 125,
+      "odu": 7,
+      "codigo": "OKANA TURALE",
+      "texto": "O Awó não anda com afeminados, para que não o confundam."
+    },
+    {
+      "id": 126,
+      "odu": 7,
+      "codigo": "OKANA WETE",
+      "texto": "O Awó com calma chega ao seu destino."
+    },
+    {
+      "id": 127,
+      "odu": 7,
+      "codigo": "OKANA SHE",
+      "texto": "A mulher luxuriosa, ao final, termina amarrando o sêmen do homem que ela ama."
+    },
+    {
+      "id": 128,
+      "odu": 7,
+      "codigo": "OKANA FUN",
+      "texto": "O Awó não usa armas."
+    },
+    {
+      "id": 129,
+      "odu": 8,
+      "codigo": "BABA OGUNDA",
+      "texto": "Orunmila seleciona os sacerdotes de Ifá."
+    },
+    {
+      "id": 130,
+      "odu": 8,
+      "codigo": "OGUNDA BIODE",
+      "texto": "O homem quando faz Ifá, modifica a sua vida."
+    },
+    {
+      "id": 131,
+      "odu": 8,
+      "codigo": "OGUNDA YEKUN",
+      "texto": "O Awó deve cuidar da ética pessoal."
+    },
+    {
+      "id": 132,
+      "odu": 8,
+      "codigo": "OGUNDA KUANEYE",
+      "texto": "O que se sabe, não se diz."
+    },
+    {
+      "id": 133,
+      "odu": 8,
+      "codigo": "OGUNDA DIO",
+      "texto": "O Awó não se senta em cadeira sem fundo."
+    },
+    {
+      "id": 134,
+      "odu": 8,
+      "codigo": "OGUNDA ROSO",
+      "texto": "Quando o Awó cair deve dar Eiyélé Meji Funfún à sua Lerí."
+    },
+    {
+      "id": 135,
+      "odu": 8,
+      "codigo": "OGUNDA LENI",
+      "texto": "Não parta pela primeira, não deixe caminho por vereda, não deixe o certo pelo duvidoso e não se meta no que não lhe importa."
+    },
+    {
+      "id": 136,
+      "odu": 8,
+      "codigo": "OGUNDA BARA",
+      "texto": "Orunmila dá igual ao grande que ao pequeno."
+    },
+    {
+      "id": 137,
+      "odu": 8,
+      "codigo": "OGUNDA KANA",
+      "texto": "Por muitos poderes que tenha o Awó, Ifá sempre será o primeiro."
+    },
+    {
+      "id": 138,
+      "odu": 8,
+      "codigo": "OGUNDA MASSA",
+      "texto": "O que está no lixo, não se recolhe; pois, ao final, sempre voltará para a lixeira."
+    },
+    {
+      "id": 139,
+      "odu": 8,
+      "codigo": "OGUNDA KA",
+      "texto": "É preferível perder a vida e não a honra, porque quem perde a honra, vive envergonhado para o resto de sua vida."
+    },
+    {
+      "id": 140,
+      "odu": 8,
+      "codigo": "OGUNDA TRUPON",
+      "texto": "O Awó tomará cuidado ao ver como resolve os problemas, para não ficar ele com o Osogbo."
+    },
+    {
+      "id": 141,
+      "odu": 8,
+      "codigo": "OGUNDA TETURA",
+      "texto": "O Awó nunca se decepciona com o trabalho de Ifá."
+    },
+    {
+      "id": 142,
+      "odu": 8,
+      "codigo": "OGUNDA KETE",
+      "texto": "O Awó se respeita, para que o respeitem."
+    },
+    {
+      "id": 143,
+      "odu": 8,
+      "codigo": "OGUNDA SHE",
+      "texto": "O Awó deve receber Olofin a qualquer idade, ou quando fizer seus dois primeiros Ifá."
+    },
+    {
+      "id": 144,
+      "odu": 8,
+      "codigo": "OGUNDA FUN",
+      "texto": "Tenha bom princípio para que tenha bom fim, o que mal começa, mal termina."
+    },
+    {
+      "id": 145,
+      "odu": 9,
+      "codigo": "BABA OSÁ",
+      "texto": "Todos os seres humanos são iguais."
+    },
+    {
+      "id": 146,
+      "odu": 9,
+      "codigo": "OSÁ LOFOBEYO",
+      "texto": "Para que exista o bom, tem que existir o mau."
+    },
+    {
+      "id": 147,
+      "odu": 9,
+      "codigo": "OSÁ YEKU",
+      "texto": "O Awó atende seus Oshas e Orishas, para que não se atrase."
+    },
+    {
+      "id": 148,
+      "odu": 9,
+      "codigo": "OSÁ BORIWO",
+      "texto": "Mais vale a manha do que a força."
+    },
+    {
+      "id": 149,
+      "odu": 9,
+      "codigo": "OSÁ DÍ",
+      "texto": "Cada qual nasce com sua habilidade e deve se conformar com a sua sorte."
+    },
+    {
+      "id": 150,
+      "odu": 9,
+      "codigo": "OSÁ ROSUN",
+      "texto": "O Awó ajuda ao necessitado desinteresadamente, e perdoa o inimigo que se arrepende sinceramente."
+    },
+    {
+      "id": 151,
+      "odu": 9,
+      "codigo": "OSÁ LENÍ",
+      "texto": "Há segredos tão íntimos que não são ditos a ninguém."
+    },
+    {
+      "id": 152,
+      "odu": 9,
+      "codigo": "OSÁ BARA",
+      "texto": "A inteligência sempre domina o poder da força."
+    },
+    {
+      "id": 153,
+      "odu": 9,
+      "codigo": "OSÁ KANA",
+      "texto": "O Awó não encarrega seus assuntos a ninguém."
+    },
+    {
+      "id": 154,
+      "odu": 9,
+      "codigo": "OSÁ KULEJA",
+      "texto": "O Awó não vai a outras religiões; pois, Ifá é a única religião abençoada por Olofin."
+    },
+    {
+      "id": 155,
+      "odu": 9,
+      "codigo": "OSÁ KA",
+      "texto": "O mais natural na vida, é a morte."
+    },
+    {
+      "id": 156,
+      "odu": 9,
+      "codigo": "OSÁ TURUPON",
+      "texto": "O Awó não permite que um Obó domine seus princípios."
+    },
+    {
+      "id": 157,
+      "odu": 9,
+      "codigo": "OSÁ EURE",
+      "texto": "Tanto tem tanto vale, nada tem nada vale."
+    },
+    {
+      "id": 158,
+      "odu": 9,
+      "codigo": "OSÁ RETE",
+      "texto": "Em Ifá terá que utilizar a cabeça, o Awó não rouba; pois, se atrasa."
+    },
+    {
+      "id": 159,
+      "odu": 9,
+      "codigo": "OSÁ SHE",
+      "texto": "O Osode é um ato secreto que o Awó não deve divulgar."
+    },
+    {
+      "id": 160,
+      "odu": 9,
+      "codigo": "OSÁ FUN",
+      "texto": "O Awó deve respeitar aos seus maiores."
+    },
+    {
+      "id": 161,
+      "odu": 10,
+      "codigo": "BABA IKA",
+      "texto": "O bem-estar do Awó parte de seu contrário."
+    },
+    {
+      "id": 162,
+      "odu": 10,
+      "codigo": "IKA BEMI",
+      "texto": "Ao Awó lhe destroem seus filhos e seus afilhados."
+    },
+    {
+      "id": 163,
+      "odu": 10,
+      "codigo": "IKA YEKU",
+      "texto": "Uns morrem outros nascem, essa é a vida."
+    },
+    {
+      "id": 164,
+      "odu": 10,
+      "codigo": "IKA WORI",
+      "texto": "O Awó cuida de suas mãos, porque é o seu Irê."
+    },
+    {
+      "id": 165,
+      "odu": 10,
+      "codigo": "IKA DI",
+      "texto": "Pela desobediência tudo se perde."
+    },
+    {
+      "id": 166,
+      "odu": 10,
+      "codigo": "IKA ROSUN",
+      "texto": "Os Awós se reúnem para conversar Ifá, Orunmila tem Osun."
+    },
+    {
+      "id": 167,
+      "odu": 10,
+      "codigo": "IKA JUNKO",
+      "texto": "Embora seja grande, forte e poderoso, não abuse do mais fraco; pois, um deles te matará."
+    },
+    {
+      "id": 168,
+      "odu": 10,
+      "codigo": "IKA BARA",
+      "texto": "Sempre haverá quem queira desbaratar a casa do Awó."
+    },
+    {
+      "id": 169,
+      "odu": 10,
+      "codigo": "IKA KANA",
+      "texto": "O que insiste tem que ganhar, mas ao final perde tudo."
+    },
+    {
+      "id": 170,
+      "odu": 10,
+      "codigo": "IKA OGUNDA",
+      "texto": "O Awó sempre saberá quem cozinha a sua comida."
+    },
+    {
+      "id": 171,
+      "odu": 10,
+      "codigo": "IKA SÁ",
+      "texto": "O Awó não dá a palavra; pois, espera o ditado dos Òosa."
+    },
+    {
+      "id": 172,
+      "odu": 10,
+      "codigo": "IKA TURUPON",
+      "texto": "O Awó roga ao Anjo da Guarda, para que não lhe vire as costas."
+    },
+    {
+      "id": 173,
+      "odu": 10,
+      "codigo": "IKA OTURA",
+      "texto": "Quando os Awó se unem, ninguém pode contra eles."
+    },
+    {
+      "id": 174,
+      "odu": 10,
+      "codigo": "IKA RETE",
+      "texto": "O Awó não diz com o que se salva, para que o inimigo oculto não o vença."
+    },
+    {
+      "id": 175,
+      "odu": 10,
+      "codigo": "IKA FA SHE",
+      "texto": "A palavra sagrada de Orunmila nunca cai no chão."
+    },
+    {
+      "id": 176,
+      "odu": 10,
+      "codigo": "IKA FUN",
+      "texto": "Nem todos os Alejó pertencem ao Awó que os consulta."
+    },
+    {
+      "id": 177,
+      "odu": 11,
+      "codigo": "BABA OTRUPON",
+      "texto": "A confiança do Awó é a mulher de sua casa."
+    },
+    {
+      "id": 178,
+      "odu": 11,
+      "codigo": "OTRUPON BEKONWA",
+      "texto": "O Awó não busca sua fortuna em casa alheia."
+    },
+    {
+      "id": 179,
+      "odu": 11,
+      "codigo": "OTRUPON YEKU",
+      "texto": "Os sinos da igreja enobrecem os espíritos."
+    },
+    {
+      "id": 180,
+      "odu": 11,
+      "codigo": "OTRUPON ADAKINO",
+      "texto": "O Awó que assenta Osha, o fará antes de fazer Ifá."
+    },
+    {
+      "id": 181,
+      "odu": 11,
+      "codigo": "OTRUPON DÍ",
+      "texto": "O Awó compartilha seus conhecimentos; não os esconde."
+    },
+    {
+      "id": 182,
+      "odu": 11,
+      "codigo": "OTRUPON KOSO",
+      "texto": "O Awó deve ter moral e respeito na religião."
+    },
+    {
+      "id": 183,
+      "odu": 11,
+      "codigo": "OTRUPON ÑAO",
+      "texto": "A sobra da mesa do Awó vai ao contém da calçada."
+    },
+    {
+      "id": 184,
+      "odu": 11,
+      "codigo": "OTRUPON BARAIFE",
+      "texto": "Orunmila é importante para presentear a vida das pessoas."
+    },
+    {
+      "id": 185,
+      "odu": 11,
+      "codigo": "OTRUPON KANA",
+      "texto": "A vitória do Awó depende de sua obediência."
+    },
+    {
+      "id": 186,
+      "odu": 11,
+      "codigo": "OTRUPON GUEDE",
+      "texto": "O Awó deve tomar cuidado, para que não o utilizem para resolver os assuntos pessoais dos outros."
+    },
+    {
+      "id": 187,
+      "odu": 11,
+      "codigo": "OTRUPON SÁ",
+      "texto": "Orunmila castiga com vergonha ao Awó."
+    },
+    {
+      "id": 188,
+      "odu": 11,
+      "codigo": "OTRUPON KA",
+      "texto": "O Awó não alberga ninguém em sua casa, para que amanhã não seja seu inimigo."
+    },
+    {
+      "id": 189,
+      "odu": 11,
+      "codigo": "OTRUPON TAURO",
+      "texto": "O Awó não deve dormir no escuro."
+    },
+    {
+      "id": 190,
+      "odu": 11,
+      "codigo": "OTRUPON BIRETE",
+      "texto": "Quando um Awó cai, o outro o levanta."
+    },
+    {
+      "id": 191,
+      "odu": 11,
+      "codigo": "OTRUPON SHE",
+      "texto": "O Awó deve se cuidar com o expressar de seus sentimentos."
+    },
+    {
+      "id": 192,
+      "odu": 11,
+      "codigo": "OTRUPON FUN",
+      "texto": "O Awó não trabalha profanamente."
+    },
+    {
+      "id": 193,
+      "odu": 12,
+      "codigo": "BABA OTURA",
+      "texto": "Com o respeito e a mente se vence ao inimigo."
+    },
+    {
+      "id": 194,
+      "odu": 12,
+      "codigo": "OTURA NIKO",
+      "texto": "A sabedoria é a beleza mais refinada do Awó."
+    },
+    {
+      "id": 195,
+      "odu": 12,
+      "codigo": "OTURA YEKU",
+      "texto": "Até o diabo tem um Egun protetor."
+    },
+    {
+      "id": 196,
+      "odu": 12,
+      "codigo": "OTURA IWORI",
+      "texto": "A teimosia do Awó, ao final o leva à sua morte."
+    },
+    {
+      "id": 197,
+      "odu": 12,
+      "codigo": "OTURA DI",
+      "texto": "Ifá não se envolve nem com a sujeira e nem com a peste."
+    },
+    {
+      "id": 198,
+      "odu": 12,
+      "codigo": "OTURA ROSO",
+      "texto": "O Awó trabalhará sempre para que não caia em estancamento."
+    },
+    {
+      "id": 199,
+      "odu": 12,
+      "codigo": "OTURA ALAKENTU",
+      "texto": "O Awó aprende ao lado dos velhos."
+    },
+    {
+      "id": 200,
+      "odu": 12,
+      "codigo": "OTURA BARA",
+      "texto": "O que busca apurado, pega qualquer coisa."
+    },
+    {
+      "id": 201,
+      "odu": 12,
+      "codigo": "OTURA TIKU",
+      "texto": "Na porta do Awó para o bem e o mau, por isso o Awó se limpa, para que entre o bem e o mal fique de fora."
+    },
+    {
+      "id": 202,
+      "odu": 12,
+      "codigo": "OTURA AIRA",
+      "texto": "Os seres humanos se agrupam em bons e maus, Orunmila e Olofin são os que determinam."
+    },
+    {
+      "id": 203,
+      "odu": 12,
+      "codigo": "OTURA SÁ",
+      "texto": "Corresponde a Olordumare e Olofin, compensarem os atos bons e os atos maus."
+    },
+    {
+      "id": 204,
+      "odu": 12,
+      "codigo": "OTURA KA",
+      "texto": "A desobediência custa a vida."
+    },
+    {
+      "id": 205,
+      "odu": 12,
+      "codigo": "OTURA TRUPON",
+      "texto": "Os filhos alheios ao final são inimigos."
+    },
+    {
+      "id": 206,
+      "odu": 12,
+      "codigo": "OTURA TIJU",
+      "texto": "O Awó deve perguntar a Orunmila, o poder que deve receber; pois, há poderes que podem enfermar o Awó."
+    },
+    {
+      "id": 207,
+      "odu": 12,
+      "codigo": "OTURA SHE",
+      "texto": "O Awó evita as questões de vergonha e as aberrações sexuais."
+    },
+    {
+      "id": 208,
+      "odu": 12,
+      "codigo": "OTURA ADAKOY",
+      "texto": "Quando Olordumare decide, Ikú vem de todas as formas."
+    },
+    {
+      "id": 209,
+      "odu": 13,
+      "codigo": "BABA IRETE",
+      "texto": "As mulheres fazem mais por Orunmila que os homens, por isso o Awó não as maltratará."
+    },
+    {
+      "id": 210,
+      "odu": 13,
+      "codigo": "IRETE UNTELU",
+      "texto": "Por muito elevado que esteja o Awó, sempre deverá render Moforibale ao seu padrinho e ao seu Oyugbona, e aos seus maiores em geral."
+    },
+    {
+      "id": 211,
+      "odu": 13,
+      "codigo": "IRETE YEKU",
+      "texto": "O Awó sempre anota as gestões que faz."
+    },
+    {
+      "id": 212,
+      "odu": 13,
+      "codigo": "IRETE YERO",
+      "texto": "Tudo o que entra na casa do Awó, Orunmila é quem o leva."
+    },
+    {
+      "id": 213,
+      "odu": 13,
+      "codigo": "IRETE UNTEDI",
+      "texto": "Os Awó se unem para evitar as perdas entre eles."
+    },
+    {
+      "id": 214,
+      "odu": 13,
+      "codigo": "IRETE LAZO",
+      "texto": "Osun é o vigilante de Orunmila."
+    },
+    {
+      "id": 215,
+      "odu": 13,
+      "codigo": "IRETE WAN WAN",
+      "texto": "O perfume das flores tem Ashé como assistência."
+    },
+    {
+      "id": 216,
+      "odu": 13,
+      "codigo": "IRETE OBA",
+      "texto": "O Awó não trata mal a sua Obiní; pois, se atrasa."
+    },
+    {
+      "id": 217,
+      "odu": 13,
+      "codigo": "IRETE KANA",
+      "texto": "O Awó vem ao mundo a expiar suas faltas da vida anterior."
+    },
+    {
+      "id": 218,
+      "odu": 13,
+      "codigo": "IRETE KUTAN",
+      "texto": "Os Oshas e os Orishas se alimentam com o Ejé dos sacrifícios."
+    },
+    {
+      "id": 219,
+      "odu": 13,
+      "codigo": "IRETE ANSA",
+      "texto": "O excesso de alegria ou felicidade, enferma."
+    },
+    {
+      "id": 220,
+      "odu": 13,
+      "codigo": "IRETE KA",
+      "texto": "O Awó precisa meditar suas coisas."
+    },
+    {
+      "id": 221,
+      "odu": 13,
+      "codigo": "IRETE BATRUPON",
+      "texto": "O Awó é um espírito dirigido por Ifá."
+    },
+    {
+      "id": 222,
+      "odu": 13,
+      "codigo": "IRETE SUKA",
+      "texto": "A quem o Awó lhe diga seus segredos, esse o trairá."
+    },
+    {
+      "id": 223,
+      "odu": 13,
+      "codigo": "IRETE UNFA",
+      "texto": "O Awó não se descuida de suas doenças."
+    },
+    {
+      "id": 224,
+      "odu": 13,
+      "codigo": "IRETE FILE",
+      "texto": "O Awó não se sente em parques públicos."
+    },
+    {
+      "id": 225,
+      "odu": 14,
+      "codigo": "BABA OSHE",
+      "texto": "A discrição é a arte principal do Awó."
+    },
+    {
+      "id": 226,
+      "odu": 14,
+      "codigo": "OSHE NILOGBE",
+      "texto": "Os segredos de Ifá não são revelados."
+    },
+    {
+      "id": 227,
+      "odu": 14,
+      "codigo": "OSHE YEKUN",
+      "texto": "Até os reis precisam ser confirmados por outros reis."
+    },
+    {
+      "id": 228,
+      "odu": 14,
+      "codigo": "OSHE PAURE",
+      "texto": "O padrinho se prejudica quando não atua bem com o afilhado."
+    },
+    {
+      "id": 229,
+      "odu": 14,
+      "codigo": "OSHE DI",
+      "texto": "O Awó recebe poderes para vencer."
+    },
+    {
+      "id": 230,
+      "odu": 14,
+      "codigo": "OSHE LESO",
+      "texto": "O Awó não deve andar com diferentes religiões."
+    },
+    {
+      "id": 231,
+      "odu": 14,
+      "codigo": "OSHE NIWO",
+      "texto": "O Awó não concorre onde não o convidam."
+    },
+    {
+      "id": 232,
+      "odu": 14,
+      "codigo": "OSHE BARA",
+      "texto": "O Awó não estuda e nem trabalha a noite."
+    },
+    {
+      "id": 233,
+      "odu": 14,
+      "codigo": "OSHE POLOKANA",
+      "texto": "O Awó não deve subestimar ninguém; pois, aquele quem nunca considera, esse será o que resolverá seu problema."
+    },
+    {
+      "id": 234,
+      "odu": 14,
+      "codigo": "OSHE OMOLUO",
+      "texto": "O Awó deve receber Olofin."
+    },
+    {
+      "id": 235,
+      "odu": 14,
+      "codigo": "OSHE MASA",
+      "texto": "O Awó anda devagar para chegar seguro."
+    },
+    {
+      "id": 236,
+      "odu": 14,
+      "codigo": "OSHE KA",
+      "texto": "O Awó nunca deve ser injusto."
+    },
+    {
+      "id": 237,
+      "odu": 14,
+      "codigo": "OSHE TRUPON",
+      "texto": "O Awó não deve ser viciado nas bebidas alcoólicas para que não fale o que não deve."
+    },
+    {
+      "id": 238,
+      "odu": 14,
+      "codigo": "OSHE TURA",
+      "texto": "O Awó respeita todo mundo, para que não o envergonhem."
+    },
+    {
+      "id": 239,
+      "odu": 14,
+      "codigo": "OSHE BILE",
+      "texto": "O Awó não engana ao Alejo, para que o Anjo da Guarda desse consulente, não lhe cobre sua falta ou seu engano."
+    },
+    {
+      "id": 240,
+      "odu": 14,
+      "codigo": "OSHE FUN",
+      "texto": "O Awó não usa costeleta e nem bigode, e nem anda sem cortar o cabelo."
+    },
+    {
+      "id": 241,
+      "odu": 15,
+      "codigo": "BABA OFUN",
+      "texto": "As sementes caídas ao pé da árvore germinam."
+    },
+    {
+      "id": 242,
+      "odu": 15,
+      "codigo": "OFUN NALBE",
+      "texto": "O Awó tratará de herdar as virtudes de seu Olúo."
+    },
+    {
+      "id": 243,
+      "odu": 15,
+      "codigo": "OFUN YEMILO",
+      "texto": "O excesso sexual produz a destruição física do Awó."
+    },
+    {
+      "id": 244,
+      "odu": 15,
+      "codigo": "OFUN GANDO",
+      "texto": "O poder do Awó está nas mãos."
+    },
+    {
+      "id": 245,
+      "odu": 15,
+      "codigo": "OFUN DI",
+      "texto": "O Awó ambicioso representa a sujeira do Ifá."
+    },
+    {
+      "id": 246,
+      "odu": 15,
+      "codigo": "OFUN KOSO",
+      "texto": "O Awó se confessa com Ifá, para que desafogue suas dores mais íntimas."
+    },
+    {
+      "id": 247,
+      "odu": 15,
+      "codigo": "OFUN FUNI",
+      "texto": "Olofin dá ao Awó o poder, para que derrote seus inimigos."
+    },
+    {
+      "id": 248,
+      "odu": 15,
+      "codigo": "OFUN BARA",
+      "texto": "O Awó deve ter fundamento para as suas coisas."
+    },
+    {
+      "id": 249,
+      "odu": 15,
+      "codigo": "OFUN KANA",
+      "texto": "O Awó não faz Ofikaletrupon as quintas-feiras."
+    },
+    {
+      "id": 250,
+      "odu": 15,
+      "codigo": "OFUN FUNDA",
+      "texto": "O Awó que bem atua, descansa em paz e o que mal atua sofrerá remorsos."
+    },
+    {
+      "id": 251,
+      "odu": 15,
+      "codigo": "OFUN SÁ",
+      "texto": "O Awó não ensina secretos às mulheres."
+    },
+    {
+      "id": 252,
+      "odu": 15,
+      "codigo": "OFUN KA",
+      "texto": "O Awó deve se cuidar de que não lhe dêem uma esmola para entretê-lo."
+    },
+    {
+      "id": 253,
+      "odu": 15,
+      "codigo": "OFUN BATRUPON",
+      "texto": "O Awó se fará entender para obter seus propósitos."
+    },
+    {
+      "id": 254,
+      "odu": 15,
+      "codigo": "OFUN TEMPOLÁ",
+      "texto": "O Awó evitará que sua língua fale antes que sua mente pense."
+    },
+    {
+      "id": 255,
+      "odu": 15,
+      "codigo": "OFUN BILE",
+      "texto": "Os Awó se visitam mutuamente."
+    },
+    {
+      "id": 256,
+      "odu": 15,
+      "codigo": "OFUN SHE",
+      "texto": "O Awó nunca pensa que já sabe tudo, sempre há algo novo a que aprender; pois, Olofin e Orunmila são os que tudo sabem."
+    }
+  ]
+}

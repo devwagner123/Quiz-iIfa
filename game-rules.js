@@ -352,9 +352,11 @@
   }
 
   // ---------------------------------------------------------------- título, pontuação, ranking
-  function nomeExibicao(nome, odu) {
-    var n = limpar(nome), o = limpar(odu);
-    return o ? n + ' \u2014 ' + o : n; // "Nome — ODÚ" (travessão, igual às firestore.rules)
+  var GRAUS = { awofakan: '\u00c0w\u00f2f\u00e1k\u00e1n', apetebi: 'Ap\u00e8t\u00e8b\u00ed', obaoriate: 'Oba Oriat\u00e9', babalawo: 'Babalawo' };
+  function nomeExibicao(nome, odu, grau) {
+    var n = limpar(nome), o = limpar(odu), g = GRAUS[grau] || '';
+    // "Nome — Grau — ODÚ" (travessão, igual às firestore.rules); sem grau/ODÚ, omite a parte
+    return n + (g ? ' \u2014 ' + g : '') + (o ? ' \u2014 ' + o : '');
   }
 
   /** Pontuação do jogador = melhor resultado do NÍVEL MAIS ALTO conquistado (nunca soma).
@@ -377,7 +379,7 @@
     if (!c.titulo) return null;
     perfil = perfil || {};
     return {
-      nomeExibicao: nomeExibicao(perfil.nome, perfil.odu),
+      nomeExibicao: nomeExibicao(perfil.nome, perfil.odu, perfil.grau),
       titulo: c.titulo, pontuacao: c.pontuacao, etapas: c.etapas, tempo: c.tempo
     };
   }
@@ -592,7 +594,7 @@
     mesclarProgresso: mesclarProgresso, etapaLiberada: etapaLiberada, nivelLiberado: nivelLiberado,
     // título, pontuação, ranking
     calcularTitulo: calcularTitulo, calcularPontuacao: calcularPontuacao,
-    linhaRanking: linhaRanking, ordenarRanking: ordenarRanking, nomeExibicao: nomeExibicao,
+    linhaRanking: linhaRanking, ordenarRanking: ordenarRanking, nomeExibicao: nomeExibicao, GRAUS: GRAUS,
     pesoTitulo: pesoTitulo,
     // gamificação MVP
     hojeSP: hojeSP, diasEntre: diasEntre,

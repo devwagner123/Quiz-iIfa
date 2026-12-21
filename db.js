@@ -81,7 +81,7 @@
    *  `ult` = última jogada { rotulo:'e1'..'e16'|'init'|..., acertos, total }; sem ela, mantém a do doc anterior. */
   function linhaCompleta(prog, perfil, ult, anterior) {
     var l = GR.linhaRanking(prog, perfil) || {
-      nomeExibicao: GR.nomeExibicao(perfil.nome, perfil.odu), titulo: 'nenhum', pontuacao: 0, etapas: 0, tempo: 0
+      nomeExibicao: GR.nomeExibicao(perfil.nome, perfil.odu, perfil.grau), titulo: 'nenhum', pontuacao: 0, etapas: 0, tempo: 0
     };
     var u = ult || (anterior && typeof anterior.ultTotal === 'number'
       ? { rotulo: anterior.ultRotulo, acertos: anterior.ultAcertos, total: anterior.ultTotal } : { rotulo: '', acertos: 0, total: 0 });
@@ -106,7 +106,7 @@
         var novo = GR.normalizarProgresso(res.progresso || atual);
         var perfil = us.data();
         tx.set(ref('progress', uid), docProgresso(novo));
-        var linha = linhaCompleta(novo, { nome: perfil.nome, odu: perfil.odu }, ult, rk0.exists ? rk0.data() : null);
+        var linha = linhaCompleta(novo, { nome: perfil.nome, odu: perfil.odu, grau: perfil.grau }, ult, rk0.exists ? rk0.data() : null);
         tx.set(ref('ranking', uid), docRanking(linha));
         saida = { res: res, progresso: novo, ranking: linha };
       });
@@ -166,7 +166,7 @@
         if (!r[0].exists) { var err = new Error('sem perfil'); err.code = 'x-noprofile'; throw err; }
         if (!r[1].exists) return null; // nunca jogou: sem linha
         var perfil = r[0].data();
-        var linha = linhaCompleta(GR.normalizarProgresso(r[1].data()), { nome: perfil.nome, odu: perfil.odu }, null, r[2].exists ? r[2].data() : null);
+        var linha = linhaCompleta(GR.normalizarProgresso(r[1].data()), { nome: perfil.nome, odu: perfil.odu, grau: perfil.grau }, null, r[2].exists ? r[2].data() : null);
         tx.set(ref('ranking', uid), docRanking(linha));
         return linha;
       });

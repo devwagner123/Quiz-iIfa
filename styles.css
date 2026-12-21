@@ -197,3 +197,5 @@ button:disabled { cursor: default; }
 .estudo-lista li { margin-bottom: var(--sp-3); line-height: 1.5; }
 .estudo-cod { display: block; color: var(--amarelo); font-size: var(--fs-sm); font-weight: 700; }
 .rank-u { grid-area: u; color: var(--branco-72); font-size: var(--fs-sm); }
+.u-grau { flex-basis: 100%; margin-top: var(--sp-2); }
+.u-grau select, .campo select { min-height: 44px; font: inherit; padding: 0 var(--sp-3); }

@@ -314,3 +314,30 @@
   };
   ['pt', 'es', 'en'].forEach(function (l) { window.I18N[l].mel = mel[l]; });
 })();
+
+/* Rodada 3: grau (Àwòfákán, Apètèbí, Oba Oriaté, Babalawo) no cadastro, perfil, admin e ranking. */
+(function () {
+  var t = {
+    pt: { grau: 'Quem você é na religião', grauEscolha: 'Escolha uma opção', grauAjuda: 'Aparece no ranking ao lado do seu nome. Depois de salvo, só o administrador altera.', grauObrigatorio: 'Escolha quem você é: Àwòfákán, Apètèbí, Oba Oriaté ou Babalawo.', grauFixo: 'Só o administrador altera.', grauSalvo: 'Grau atualizado.', erroGrau: 'Grau inválido.' },
+    es: { grau: 'Quién eres en la religión', grauEscolha: 'Elige una opción', grauAjuda: 'Aparece en el ranking junto a tu nombre. Una vez guardado, solo el administrador lo cambia.', grauObrigatorio: 'Elige quién eres: Àwòfákán, Apètèbí, Oba Oriaté o Babalawo.', grauFixo: 'Solo el administrador lo cambia.', grauSalvo: 'Grado actualizado.', erroGrau: 'Grado inválido.' },
+    en: { grau: 'Who you are in the religion', grauEscolha: 'Choose an option', grauAjuda: 'Shown in the ranking next to your name. Once saved, only the administrator can change it.', grauObrigatorio: 'Choose who you are: Àwòfákán, Apètèbí, Oba Oriaté or Babalawo.', grauFixo: 'Only the administrator can change it.', grauSalvo: 'Rank updated.', erroGrau: 'Invalid rank.' }
+  };
+  ['pt', 'es', 'en'].forEach(function (l) {
+    var m = window.I18N[l].mel;
+    ['grau', 'grauEscolha', 'grauAjuda', 'grauObrigatorio', 'grauFixo', 'grauSalvo'].forEach(function (k) { m[k] = t[l][k]; });
+    var e = window.I18N[l].err = window.I18N[l].err || {};
+    e.grau = { invalid: t[l].erroGrau };
+  });
+})();
+
+(function () {
+  var t = {
+    pt: ['WhatsApp (opcional)', 'Só o administrador vê. Serve para avisar da aprovação. Com DDD, ex.: 16 99999-9999.', 'WhatsApp inválido. Use DDD + número.'],
+    es: ['WhatsApp (opcional)', 'Solo lo ve el administrador. Sirve para avisar de la aprobación. Con código de área.', 'WhatsApp inválido. Usa código de área + número.'],
+    en: ['WhatsApp (optional)', 'Only the administrator sees it. Used to notify you of approval. Include area code.', 'Invalid WhatsApp. Use area code + number.']
+  };
+  ['pt', 'es', 'en'].forEach(function (l) {
+    window.I18N[l].mel.whats = t[l][0]; window.I18N[l].mel.whatsAjuda = t[l][1];
+    window.I18N[l].err.whats = { invalid: t[l][2] };
+  });
+})();

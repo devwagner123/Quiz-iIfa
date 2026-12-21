@@ -192,6 +192,15 @@
     return '<div class="campo"><label for="' + id + '">' + esc(rotulo) + '</label>' + entrada +
       (o.ajuda ? '<p class="ajuda" id="' + id + '-aj">' + esc(o.ajuda) + '</p>' : '') + '</div>';
   }
+  function rotuloGrau(g) { return (GR.GRAUS && GR.GRAUS[g]) || ''; }
+  function campoGrau(id, valor, obrigatorio) {
+    var op = '<option value=""' + (valor ? '' : ' selected') + '>' + esc(window.t('mel.grauEscolha')) + '</option>';
+    ['awofakan', 'apetebi', 'obaoriate', 'babalawo'].forEach(function (g) {
+      op += '<option value="' + g + '"' + (valor === g ? ' selected' : '') + '>' + esc(rotuloGrau(g)) + '</option>';
+    });
+    return '<div class="campo"><label for="' + id + '">' + esc(window.t('mel.grau')) + '</label><select id="' + id + '" name="' + id + '"' + (obrigatorio ? ' required' : '') + ' aria-describedby="' + id + '-aj">' + op + '</select>' +
+      '<p class="ajuda" id="' + id + '-aj">' + esc(window.t('mel.grauAjuda')) + '</p></div>';
+  }
   function campoSenha(id, rotulo, auto, ajuda) {
     return '<div class="campo"><label for="' + id + '">' + esc(rotulo) + '</label><div class="senha-linha">' +
       '<input id="' + id + '" name="' + id + '" type="password" autocomplete="' + auto + '" required' + (ajuda ? ' aria-describedby="' + id + '-aj"' : '') + '>' +
@@ -227,7 +236,9 @@
     return '<h1>' + esc(window.t('cadastro.titulo')) + '</h1>' +
       '<form data-form="cadastro" novalidate>' +
       campo('nome', window.t('cadastro.nome'), 'text', { auto: 'name', max: 40, ajuda: window.t('mel.nomeRanking'), ph: window.t('mel.nomeExemplo') }) +
+      campoGrau('grau', '', true) +
       campo('odu', window.t('cadastro.odu'), 'text', { max: 40, req: false, ajuda: window.t('cadastro.oduAjuda') }) +
+      campo('whatsapp', window.t('mel.whats'), 'tel', { auto: 'tel', max: 20, req: false, ph: '(16) 99999-9999', ajuda: window.t('mel.whatsAjuda') }) +
       campo('email', window.t('cadastro.email'), 'email', { auto: 'email', ajuda: window.t('mel.emailReal') }) +
       campoSenha('senha', window.t('cadastro.senha'), 'new-password', window.t('cadastro.senhaAjuda8')) +
       campoSenha('senha2', window.t('cadastro.confirmarSenha'), 'new-password') + erroBox() +
@@ -245,7 +256,9 @@
     return '<h1>' + esc(window.t('cadastro.completarTitulo')) + '</h1><p>' + esc(window.t('cadastro.completarTexto')) + '</p>' +
       '<form data-form="completar" novalidate>' +
       campo('nome', window.t('cadastro.nome'), 'text', { auto: 'name', max: 40, ajuda: window.t('cadastro.nomeAjuda') }) +
-      campo('odu', window.t('cadastro.odu'), 'text', { max: 40, req: false, ajuda: window.t('cadastro.oduAjuda') }) + erroBox() +
+      campoGrau('grau', '', true) +
+      campo('odu', window.t('cadastro.odu'), 'text', { max: 40, req: false, ajuda: window.t('cadastro.oduAjuda') }) +
+      campo('whatsapp', window.t('mel.whats'), 'tel', { auto: 'tel', max: 20, req: false, ph: '(16) 99999-9999', ajuda: window.t('mel.whatsAjuda') }) + erroBox() +
       '<button type="submit" class="btn btn-pri btn-bloco">' + esc(window.t('cadastro.completar')) + '</button></form>' +
       '<div class="links"><button type="button" class="link" data-act="sairConta">' + esc(window.t('perfil.sair')) + '</button></div>';
   };
@@ -622,6 +635,8 @@
       '<form data-form="perfil" novalidate>' +
       campo('nome', window.t('perfil.nome'), 'text', { auto: 'name', max: 40, valor: per.nome }) +
       campo('odu', window.t('perfil.odu'), 'text', { max: 40, req: false, valor: per.odu }) +
+      campo('whatsapp', window.t('mel.whats'), 'tel', { auto: 'tel', max: 20, req: false, valor: per.whatsapp, ajuda: window.t('mel.whatsAjuda') }) +
+      (per.grau ? '<div class="campo"><label for="grau-ro">' + esc(window.t('mel.grau')) + '</label><input id="grau-ro" type="text" value="' + esc(rotuloGrau(per.grau)) + '" readonly><p class="ajuda">' + esc(window.t('mel.grauFixo')) + '</p></div>' : campoGrau('grau', '', false)) +
       '<div class="campo"><label for="email-ro">' + esc(window.t('perfil.email')) + '</label><input id="email-ro" type="email" value="' + esc(per.email || (S.auth && S.auth.user && S.auth.user.email) || '') + '" readonly></div>' +
       erroBox() + '<p class="ok" id="ok-form" role="status" hidden></p>' +
       '<button type="submit" class="btn btn-pri btn-bloco">' + esc(window.t('perfil.salvar')) + '</button></form>';
@@ -675,9 +690,10 @@
     if (!S.admin.lista.length) return h + '<p>' + esc(S.admin.aba === 'pending' ? window.t('admin.nenhumPendente') : window.t('admin.nenhumJogador')) + '</p>';
     h += '<ul class="usuarios">';
     S.admin.lista.forEach(function (u) {
-      var nome = (u.nome || '?') + (u.odu ? ' \u2014 ' + u.odu : '');
+      var nome = (u.nome || '?') + (u.grau ? ' \u2014 ' + rotuloGrau(u.grau) : '') + (u.odu ? ' \u2014 ' + u.odu : '');
       var diverge = u.nomeNorm && window.Auth.normalizarNome && window.Auth.normalizarNome(u.nome || '') !== u.nomeNorm;
       h += '<li class="usuario"><div><p class="u-nome">' + esc(nome) + '</p><p class="apoio">' + esc(u.email || '') + '</p>' +
+        (u.whatsapp ? '<p class="apoio"><a href="https://wa.me/' + esc(u.whatsapp) + '" target="_blank" rel="noopener">WhatsApp: +' + esc(u.whatsapp) + '</a></p>' : '') +
         '<p class="apoio">' + esc(tt('admin.chaveNome', { chave: u.nomeNorm || '-' })) + '</p>' +
         (diverge ? '<p class="erro" role="alert">' + esc(window.t('admin.chaveDiverge')) + '</p>' : '') +
         (dataTxt(u.criadoEm) ? '<p class="apoio">' + esc(tt('admin.cadastradoEm', { data: dataTxt(u.criadoEm) })) + '</p>' : '') + '</div><div class="u-acoes">';
@@ -685,7 +701,10 @@
       if (S.admin.aba === 'pending') h += '<button type="button" class="btn btn-pri btn-peq" data-act="aprovar"' + du + '>' + esc(window.t('admin.aprovar')) + '</button><button type="button" class="btn btn-sec btn-peq" data-act="recusar"' + du + '>' + esc(window.t('admin.recusar')) + '</button>';
       if (S.admin.aba === 'rejected') h += '<button type="button" class="btn btn-pri btn-peq" data-act="aprovar"' + du + '>' + esc(window.t('admin.reaprovar')) + '</button>';
       if (S.admin.aba !== 'pending') h += '<button type="button" class="btn btn-perigo btn-peq" data-act="excluir"' + du + '>' + esc(window.t('admin.excluir')) + '</button>';
-      h += '</div></li>';
+      h += '</div><div class="u-grau"><label>' + esc(window.t('mel.grau')) + ' <select data-grau-uid="' + esc(u.uid) + '">' +
+        '<option value="">' + esc(window.t('mel.grauEscolha')) + '</option>' +
+        ['awofakan', 'apetebi', 'obaoriate', 'babalawo'].map(function (g) { return '<option value="' + g + '"' + (u.grau === g ? ' selected' : '') + '>' + esc(rotuloGrau(g)) + '</option>'; }).join('') +
+        '</select></label></div></li>';
     });
     return h + '</ul>';
   };
@@ -823,9 +842,10 @@
     cadastro: function (f) {
       var v = valores(f); mostrarErro(f, '');
       if (!String(v.nome).trim()) { mostrarErro(f, window.t('cadastro.nomeObrigatorio')); return; }
+      if (!v.grau) { mostrarErro(f, window.t('mel.grauObrigatorio')); return; }
       if (v.senha !== v.senha2) { mostrarErro(f, window.t('cadastro.senhasDiferentes')); return; }
       ocupado(f, true);
-      window.Auth.cadastrar({ nome: v.nome, odu: v.odu, email: v.email, senha: v.senha }).then(function (r) {
+      window.Auth.cadastrar({ nome: v.nome, odu: v.odu, grau: v.grau, whatsapp: v.whatsapp, email: v.email, senha: v.senha }).then(function (r) {
         ocupado(f, false);
         if (!r.ok) { if (!r.precisaPerfil) mostrarErro(f, erroTxt(r.erro)); else aviso(erroTxt(r.erro)); }
       });
@@ -838,8 +858,10 @@
       });
     },
     completar: function (f) {
-      var v = valores(f); mostrarErro(f, ''); ocupado(f, true);
-      window.Auth.completarPerfil({ nome: v.nome, odu: v.odu }).then(function (r) {
+      var v = valores(f); mostrarErro(f, '');
+      if (!v.grau) { mostrarErro(f, window.t('mel.grauObrigatorio')); return; }
+      ocupado(f, true);
+      window.Auth.completarPerfil({ nome: v.nome, odu: v.odu, grau: v.grau, whatsapp: v.whatsapp }).then(function (r) {
         ocupado(f, false);
         if (!r.ok) mostrarErro(f, erroTxt(r.erro));
       });
@@ -847,11 +869,17 @@
     perfil: function (f) {
       var v = valores(f), per = S.perfil || {}; mostrarErro(f, '');
       if (!String(v.nome).trim()) { mostrarErro(f, window.t('cadastro.nomeObrigatorio')); return; }
-      if (String(v.nome).trim() === (per.nome || '') && String(v.odu).trim() === (per.odu || '')) { mostrarOk(f, window.t('perfil.semAlteracoes')); return; }
+      var novoGrau = !per.grau && v.grau ? v.grau : '';
+      if (String(v.nome).trim() === (per.nome || '') && String(v.odu).trim() === (per.odu || '') && !novoGrau && String(v.whatsapp || '').replace(/\D/g, '') === String(per.whatsapp || '').replace(/\D/g, '')) { mostrarOk(f, window.t('perfil.semAlteracoes')); return; }
       ocupado(f, true);
-      window.DB.editarPerfil({ nome: v.nome, odu: v.odu }).then(function (r) {
+      var passoGrau = novoGrau ? window.Auth.definirGrau(novoGrau) : Promise.resolve({ ok: true });
+      passoGrau.then(function (g) {
+        if (!g.ok) return g;
+        if (novoGrau) S.perfil = Object.assign({}, S.perfil, { grau: novoGrau });
+        return window.DB.editarPerfil({ nome: v.nome, odu: v.odu, whatsapp: v.whatsapp });
+      }).then(function (r) {
         ocupado(f, false);
-        if (r.ok) { S.perfil = Object.assign({}, S.perfil, { nome: r.nome || v.nome.trim(), odu: r.odu != null ? r.odu : v.odu.trim() }); mostrarOk(f, window.t('perfil.salvo')); }
+        if (r.ok) { S.perfil = Object.assign({}, S.perfil, { nome: r.nome || v.nome.trim(), odu: r.odu != null ? r.odu : v.odu.trim(), whatsapp: r.whatsapp != null ? r.whatsapp : String(v.whatsapp || '').replace(/\D/g, '') }); mostrarOk(f, window.t('perfil.salvo')); }
         else mostrarErro(f, erroTxt(r.erro));
       });
     }
@@ -863,6 +891,16 @@
     if (!el || el.disabled) return;
     var fn = ACT[el.dataset.act];
     if (fn) fn(el, ev);
+  });
+  document.addEventListener('change', function (ev) {
+    var el = ev.target;
+    if (!el || !el.dataset || !el.dataset.grauUid || !el.value) return;
+    el.disabled = true;
+    window.Auth.definirGrauDe(el.dataset.grauUid, el.value).then(function (r) {
+      el.disabled = false;
+      aviso(r.ok ? window.t('mel.grauSalvo') : erroTxt(r.erro));
+      if (r.ok) carregarAdmin();
+    });
   });
   document.addEventListener('submit', function (ev) {
     var f = ev.target.closest ? ev.target.closest('[data-form]') : null;

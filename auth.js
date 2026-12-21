@@ -84,13 +84,18 @@
 
   function limpar(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
 
-  function validarPerfil(nome, odu) {
-    nome = limpar(nome); odu = limpar(odu);
+  var GRAUS = ['awofakan', 'apetebi', 'obaoriate', 'babalawo'];
+  function validarPerfil(nome, odu, grau, whats) {
+    nome = limpar(nome); odu = limpar(odu); grau = limpar(grau);
+    whats = String(whats == null ? '' : whats).replace(/\D/g, '');
+    if (whats && (whats.length < 10 || whats.length > 15)) return { erro: 'err.whats.invalid' };
+    if (whats && whats.length <= 11) whats = '55' + whats; // sem DDI: assume Brasil
+    if (grau && GRAUS.indexOf(grau) < 0) return { erro: 'err.grau.invalid' };
     if (nome.length < NOME_MIN || nome.length > NOME_MAX) return { erro: 'err.name.invalid' };
     var norm = normalizarNome(nome);
     if (norm.length < 2 || norm.length > nome.length) return { erro: 'err.name.invalid' };
     if (odu.length > ODU_MAX) return { erro: 'err.odu.invalid' };
-    return { nome: nome, odu: odu, nomeNorm: norm };
+    return { nome: nome, odu: odu, nomeNorm: norm, grau: grau, whatsapp: whats };
   }
 
   function ref(col, id) { return db.collection(col).doc(id); }
@@ -164,10 +169,13 @@
   function gravarPerfilNovo(user, p) {
     var batch = db.batch();
     var ts = fb.firestore.FieldValue.serverTimestamp();
-    batch.set(ref('users', user.uid), {
+    var doc = {
       nome: p.nome, nomeNorm: p.nomeNorm, odu: p.odu,
       email: user.email, status: 'pending', criadoEm: ts
-    });
+    };
+    if (p.grau) doc.grau = p.grau;
+    if (p.whatsapp) doc.whatsapp = p.whatsapp;
+    batch.set(ref('users', user.uid), doc);
     batch.set(ref('names', p.nomeNorm), { uid: user.uid });
     return batch.commit();
   }
@@ -192,7 +200,7 @@
   function cadastrar(o) {
     if (!pronto()) return Promise.resolve(falha('err.auth.not-initialized'));
     o = o || {};
-    var v = validarPerfil(o.nome, o.odu);
+    var v = validarPerfil(o.nome, o.odu, o.grau, o.whatsapp);
     if (v.erro) return Promise.resolve(falha(v.erro));
     var email = limpar(o.email).toLowerCase();
     var senha = String(o.senha == null ? '' : o.senha);
@@ -222,7 +230,7 @@
     var user = auth.currentUser;
     if (!user) return Promise.resolve(falha('err.auth.not-signed-in'));
     o = o || {};
-    var v = validarPerfil(o.nome, o.odu);
+    var v = validarPerfil(o.nome, o.odu, o.grau, o.whatsapp);
     if (v.erro) return Promise.resolve(falha(v.erro));
     return gravarPerfilNovo(user, v).then(function () {
       return recarregarEstado(user).then(function () { return { ok: true, status: 'pending' }; });
@@ -289,20 +297,41 @@
     var user = auth.currentUser;
     if (!user) return Promise.resolve(falha('err.auth.not-signed-in'));
     o = o || {};
-    var v = validarPerfil(o.nome, o.odu);
+    var v = validarPerfil(o.nome, o.odu, '', o.whatsapp);
     if (v.erro) return Promise.resolve(falha(v.erro));
     return ref('users', user.uid).get().then(function (snap) {
       if (!snap.exists) return falha('err.profile.save-failed', { precisaPerfil: true });
       var antigo = snap.data().nomeNorm;
       var batch = db.batch();
-      batch.update(ref('users', user.uid), { nome: v.nome, odu: v.odu, nomeNorm: v.nomeNorm });
+      var upd = { nome: v.nome, odu: v.odu, nomeNorm: v.nomeNorm };
+      if (o.whatsapp != null) upd.whatsapp = v.whatsapp;
+      batch.update(ref('users', user.uid), upd);
       if (antigo !== v.nomeNorm) {
         batch.set(ref('names', v.nomeNorm), { uid: user.uid });
         if (antigo) batch.delete(ref('names', antigo));
       }
-      return batch.commit().then(function () { return { ok: true, nome: v.nome, odu: v.odu }; },
+      return batch.commit().then(function () { return { ok: true, nome: v.nome, odu: v.odu, whatsapp: o.whatsapp != null ? v.whatsapp : undefined }; },
         function (e) { return erroDePerfil(user, v, e); });
     }, function (e) { return falha(mapDbErro(e)); });
+  }
+
+  /** definirGrau(grau): quem ainda não tem grau escolhe UMA vez (as regras impedem trocar depois;
+   *  só o admin altera). O front chama DB.atualizarRanking em seguida. */
+  function definirGrau(grau) {
+    if (!pronto()) return Promise.resolve(falha('err.auth.not-initialized'));
+    var user = auth.currentUser;
+    if (!user) return Promise.resolve(falha('err.auth.not-signed-in'));
+    grau = limpar(grau);
+    if (GRAUS.indexOf(grau) < 0) return Promise.resolve(falha('err.grau.invalid'));
+    return ref('users', user.uid).update({ grau: grau }).then(function () { return { ok: true, grau: grau }; },
+      function (e) { return falha(mapDbErro(e)); });
+  }
+
+  /** Admin muda o grau de qualquer jogador. */
+  function definirGrauDe(uid, grau) {
+    if (!pronto()) return Promise.resolve(falha('err.auth.not-initialized'));
+    if (GRAUS.indexOf(grau) < 0) return Promise.resolve(falha('err.grau.invalid'));
+    return ref('users', uid).update({ grau: grau }).then(function () { return { ok: true }; }, function (e) { return falha(mapDbErro(e)); });
   }
 
   // ---------- ações do admin (só funcionam se as regras reconhecerem o admin) ----------
@@ -350,7 +379,7 @@
     recuperarSenha: recuperarSenha,
     verificar: verificar,
     observar: observar,
-    atualizarPerfil: atualizarPerfil,
+    atualizarPerfil: atualizarPerfil, definirGrau: definirGrau, definirGrauDe: definirGrauDe, GRAUS: GRAUS,
     // admin
     aprovar: aprovar,
     recusar: recusar,

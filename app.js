@@ -138,7 +138,7 @@
   }
   function renderTopo() {
     var topo = $('#topo');
-    var jogando = S.view === 'quiz';
+    var jogando = S.view === 'quiz' || S.view === 'tradquiz';
     topo.hidden = jogando;
     if (jogando) return;
     var bs = ['pt', 'es', 'en'].map(function (l) {
@@ -150,7 +150,7 @@
       '<div class="idiomas" role="group" aria-label="' + esc(window.t('app.idioma')) + '">' + bs + '</div></div>';
     $('#pular').textContent = window.t('app.pular');
   }
-  var VIEWS_COM_NAV = ['lobby', 'tradicao', 'ranking', 'perfil', 'admin', 'resultado', 'estudo'];
+  var VIEWS_COM_NAV = ['lobby', 'tradicao', 'tradres', 'ranking', 'perfil', 'admin', 'resultado', 'estudo'];
   function renderNav() {
     var nav = $('#nav');
     var mostrar = VIEWS_COM_NAV.indexOf(S.view) >= 0 && S.auth && S.auth.status === 'approved';
@@ -160,7 +160,7 @@
     var itens = [['tradicao', 'mel.navTradicao'], ['ranking', 'nav.ranking'], ['perfil', 'nav.perfil']];
     if (podeAwozito()) itens.unshift(['lobby', 'mel.navAwozito']);
     if (S.isAdmin) itens.push(['admin', 'nav.admin']);
-    var atual = (S.view === 'resultado' || S.view === 'estudo') ? 'lobby' : S.view;
+    var atual = (S.view === 'resultado' || S.view === 'estudo') ? 'lobby' : S.view === 'tradres' ? 'tradicao' : S.view;
     nav.setAttribute('aria-label', window.t('nav.principal'));
     nav.innerHTML = itens.map(function (it) {
       var badge = it[0] === 'admin' && S.pendentes > 0 ? ' <span class="badge" aria-label="' + esc(tt('mel.pendentesAviso', { n: S.pendentes })) + '">' + S.pendentes + '</span>' : '';
@@ -184,8 +184,9 @@
       window.scrollTo(0, 0);
       try { main.focus({ preventScroll: true }); } catch (e) { /* ok */ }
     }
-    if (S.view === 'ranking' && mudouTela) carregarRanking();
-    if (S.view === 'admin' && mudouTela) carregarAdmin();
+    if (S.view === 'tradicao' && mudouTela) window.Tradicao.entrar();
+    if (S.view === 'ranking' && mudouTela) { carregarRanking(); window.Tradicao.carregarRank(); }
+    if (S.view === 'admin' && mudouTela) { carregarAdmin(); window.Tradicao.carregarAdminInfo(); }
   }
 
   /* ------------------------------------------------------------------ componentes */
@@ -356,11 +357,9 @@
     h += '</section>';
     return h;
   };
-  VIEWS.tradicao = function () {
-    return '<h1>' + esc(window.t('mel.tradTitulo')) + '</h1><p class="lead">' + esc(window.t('mel.tradDesc')) + '</p>' +
-      '<section class="hero"><p class="hero-n">' + esc(window.t('mel.tradEmBreve')) + '</p><p class="apoio">' + esc(window.t('mel.tradEmBreveDesc')) + '</p></section>' +
-      '<p class="apoio rodape-pesquisa">' + esc(window.t('mel.tradRodape')) + '</p>';
-  };
+  VIEWS.tradicao = function () { return window.Tradicao.VIEWS.tradicao(); };
+  VIEWS.tradquiz = function () { return window.Tradicao.VIEWS.tradquiz(); };
+  VIEWS.tradres = function () { return window.Tradicao.VIEWS.tradres(); };
   VIEWS.estudo = function () {
     var d = S.dados, h = '<h1>' + esc(window.t('mel.estudo')) + '</h1>';
     if (!d) return h + VIEWS.boot();
@@ -627,6 +626,11 @@
   }
   VIEWS.ranking = function () {
     var h = '<h1>' + esc(window.t('ranking.titulo')) + '</h1>';
+    var jogo = S.rankJogo || (podeAwozito() ? 'awo' : 'trad');
+    h += '<div class="abas" role="group">' + [['awo', 'abaAwo'], ['trad', 'abaTrad']].filter(function (a) { return a[0] === 'trad' || podeAwozito(); }).map(function (a) {
+      return '<button type="button" class="aba" data-act="rankJogo" data-jogo="' + a[0] + '" aria-pressed="' + (jogo === a[0]) + '">' + esc(window.Tradicao.L(a[1])) + '</button>';
+    }).join('') + '</div>';
+    if (jogo === 'trad') return h + window.Tradicao.rankView();
     if (S.rank.estado === 'carregando' || S.rank.estado === 'idle') return h + '<p class="carregando" role="status">' + esc(window.t('ranking.carregando')) + '</p>';
     if (S.rank.estado === 'erro') return h + '<p class="erro" role="alert">' + esc(window.t('ranking.erro')) + ' ' + esc(S.rank.erro) + '</p><button type="button" class="btn btn-sec" data-act="atualizarRanking">' + esc(window.t('ranking.atualizar')) + '</button>';
     if (!S.rank.linhas.length) return h + '<p>' + esc(window.t('ranking.vazio')) + '</p>';
@@ -720,6 +724,8 @@
     });
     return h + '</ul>';
   };
+  var admin0 = VIEWS.admin;
+  VIEWS.admin = function () { return admin0() + (S.isAdmin ? window.Tradicao.adminView() : ''); };
 
   /* ------------------------------------------------------------------ modal e aviso */
   var modalAnterior = null;
@@ -754,7 +760,7 @@
   var ACT = {
     ir: function (el) {
       var to = el.dataset.to;
-      if (to === 'lobby' || to === 'ranking' || to === 'perfil' || to === 'admin') {
+      if (to === 'lobby' || to === 'tradicao' || to === 'ranking' || to === 'perfil' || to === 'admin') {
         if (!S.auth || S.auth.status !== 'approved') return;
       }
       go(to);
@@ -797,6 +803,7 @@
     resp: function (el) { responder(+el.dataset.k); },
     salvarDeNovo: function () { if (S.res) salvarResultado(S.res); },
     atualizarRanking: function () { carregarRanking(); },
+    rankJogo: function (el) { S.rankJogo = el.dataset.jogo; render(false); },
     abaAdmin: function (el) { S.admin.aba = el.dataset.aba; carregarAdmin(); },
     aprovar: function (el) { acaoAdmin('aprovar', el, 'admin.aprovadoMsg'); },
     recusar: function (el) { acaoAdmin('recusar', el, 'admin.recusadoMsg'); },
@@ -898,10 +905,11 @@
   };
 
   /* ------------------------------------------------------------------ eventos globais */
+  window.Tradicao.init({ S: S, esc: esc, t: function (k) { return window.t(k); }, render: render, go: go, nomeExibicao: window.GameRules ? window.GameRules.nomeExibicao : function (n) { return n; } });
   document.addEventListener('click', function (ev) {
     var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
     if (!el || el.disabled) return;
-    var fn = ACT[el.dataset.act];
+    var fn = ACT[el.dataset.act] || window.Tradicao.ACT[el.dataset.act];
     if (fn) fn(el, ev);
   });
   document.addEventListener('change', function (ev) {
@@ -988,7 +996,7 @@
   /* Ajuda de teste/diagnóstico: lista data-act sem ação ligada. */
   function acoesFaltando() {
     var faltam = [];
-    [].forEach.call(document.querySelectorAll('[data-act]'), function (el) { if (!ACT[el.dataset.act]) faltam.push(el.dataset.act); });
+    [].forEach.call(document.querySelectorAll('[data-act]'), function (el) { if (!ACT[el.dataset.act] && !window.Tradicao.ACT[el.dataset.act]) faltam.push(el.dataset.act); });
     [].forEach.call(document.querySelectorAll('[data-form]'), function (el) { if (!FORMS[el.dataset.form]) faltam.push('form:' + el.dataset.form); });
     return faltam;
   }

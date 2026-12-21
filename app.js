@@ -25,7 +25,7 @@
   var CAMINHOS_QUESTOES = ['data/questoes.json', '../data/questoes.json', 'questoes.json'];
   // Níveis pós-Awozito: timer GERAL regressivo = perguntas x 30 s (50 -> 25 min ... 200 -> 100 min).
   var NIVEL_SEG_POR_PERGUNTA = 30;
-  var DELAY_ACERTO = 650, DELAY_ERRO = 1500;
+  var DELAY_ACERTO = 650, DELAY_ERRO = 3800;
   var NIVEL_TITULO = { init: 'iniciante', medio: 'intermediario', avancado: 'avancado', sabio: 'sabio' };
   var NIVEL_ROTULO = { init: 'iniciante', medio: 'intermediario', avancado: 'avancado', sabio: 'sabio' };
   var LOCALES = { pt: 'pt-BR', es: 'es-CU', en: 'en-US' };
@@ -40,7 +40,7 @@
     prog: null, extras: { constancia: null, revisao: {} }, dados: null, dadosPromise: null,
     play: null, res: null, rank: { estado: 'idle', linhas: [], erro: '' },
     admin: { aba: 'pending', estado: 'idle', lista: [], erro: '' },
-    erroTela: '', carregandoToken: 0, timer: null
+    erroTela: '', carregandoToken: 0, timer: null, pendentes: 0, estudoOdu: null
   };
 
   /* ------------------------------------------------------------------ utilidades */
@@ -144,7 +144,7 @@
       '<div class="idiomas" role="group" aria-label="' + esc(window.t('app.idioma')) + '">' + bs + '</div></div>';
     $('#pular').textContent = window.t('app.pular');
   }
-  var VIEWS_COM_NAV = ['lobby', 'ranking', 'perfil', 'admin', 'resultado'];
+  var VIEWS_COM_NAV = ['lobby', 'ranking', 'perfil', 'admin', 'resultado', 'estudo'];
   function renderNav() {
     var nav = $('#nav');
     var mostrar = VIEWS_COM_NAV.indexOf(S.view) >= 0 && S.auth && S.auth.status === 'approved';
@@ -153,11 +153,12 @@
     if (!mostrar) return;
     var itens = [['lobby', 'nav.inicio'], ['ranking', 'nav.ranking'], ['perfil', 'nav.perfil']];
     if (S.isAdmin) itens.push(['admin', 'nav.admin']);
-    var atual = S.view === 'resultado' ? 'lobby' : S.view;
+    var atual = (S.view === 'resultado' || S.view === 'estudo') ? 'lobby' : S.view;
     nav.setAttribute('aria-label', window.t('nav.principal'));
     nav.innerHTML = itens.map(function (it) {
+      var badge = it[0] === 'admin' && S.pendentes > 0 ? ' <span class="badge" aria-label="' + esc(tt('mel.pendentesAviso', { n: S.pendentes })) + '">' + S.pendentes + '</span>' : '';
       return '<button type="button" class="nav-item" data-act="ir" data-to="' + it[0] + '"' +
-        (atual === it[0] ? ' aria-current="page"' : '') + '>' + esc(window.t(it[1])) + '</button>';
+        (atual === it[0] ? ' aria-current="page"' : '') + '>' + esc(window.t(it[1])) + badge + '</button>';
     }).join('');
   }
 
@@ -186,7 +187,7 @@
     var ajudaId = o.ajuda ? ' aria-describedby="' + id + '-aj"' : '';
     var entrada = '<input id="' + id + '" name="' + id + '" type="' + tipo + '"' +
       (o.auto ? ' autocomplete="' + o.auto + '"' : '') + (o.max ? ' maxlength="' + o.max + '"' : '') +
-      (o.valor ? ' value="' + esc(o.valor) + '"' : '') + (o.req === false ? '' : ' required') + ajudaId +
+      (o.valor ? ' value="' + esc(o.valor) + '"' : '') + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + (o.req === false ? '' : ' required') + ajudaId +
       (tipo === 'email' ? ' inputmode="email" autocapitalize="none" spellcheck="false"' : '') + '>';
     return '<div class="campo"><label for="' + id + '">' + esc(rotulo) + '</label>' + entrada +
       (o.ajuda ? '<p class="ajuda" id="' + id + '-aj">' + esc(o.ajuda) + '</p>' : '') + '</div>';
@@ -225,12 +226,12 @@
   VIEWS.cadastro = function () {
     return '<h1>' + esc(window.t('cadastro.titulo')) + '</h1>' +
       '<form data-form="cadastro" novalidate>' +
-      campo('nome', window.t('cadastro.nome'), 'text', { auto: 'name', max: 40, ajuda: window.t('cadastro.nomeAjuda') }) +
+      campo('nome', window.t('cadastro.nome'), 'text', { auto: 'name', max: 40, ajuda: window.t('mel.nomeRanking'), ph: window.t('mel.nomeExemplo') }) +
       campo('odu', window.t('cadastro.odu'), 'text', { max: 40, req: false, ajuda: window.t('cadastro.oduAjuda') }) +
-      campo('email', window.t('cadastro.email'), 'email', { auto: 'email' }) +
+      campo('email', window.t('cadastro.email'), 'email', { auto: 'email', ajuda: window.t('mel.emailReal') }) +
       campoSenha('senha', window.t('cadastro.senha'), 'new-password', window.t('cadastro.senhaAjuda8')) +
       campoSenha('senha2', window.t('cadastro.confirmarSenha'), 'new-password') + erroBox() +
-      '<button type="submit" class="btn btn-pri btn-bloco">' + esc(window.t('cadastro.criar')) + '</button></form>' +
+      '<p class="apoio">' + esc(window.t('mel.aprovacao')) + '</p><button type="submit" class="btn btn-pri btn-bloco">' + esc(window.t('cadastro.criar')) + '</button></form>' +
       '<p class="rodape-form">' + esc(window.t('cadastro.jaTem')) + ' ' + linkBtn(window.t('login.entrar'), 'login') + '</p>';
   };
   VIEWS.esqueci = function () {
@@ -252,6 +253,7 @@
     return '<h1>' + esc(window.t('espera.titulo')) + '</h1><p class="lead">' + esc(window.t('espera.texto')) + '</p><p class="apoio">' +
       esc(window.t('espera.dica')) + '</p>' +
       '<button type="button" class="btn btn-pri btn-bloco" data-act="verificar">' + esc(window.t('espera.verificar')) + '</button>' +
+      '<button type="button" class="btn btn-sec btn-bloco" data-act="avisarAdmin">' + esc(window.t('mel.avisarAdmin')) + '</button><p class="apoio">' + esc(window.t('mel.avisarAjuda')) + '</p>' +
       '<div class="links"><button type="button" class="link" data-act="sairConta">' + esc(window.t('perfil.sair')) + '</button></div>';
   };
   VIEWS.recusado = function () {
@@ -284,6 +286,9 @@
     var p = progAtual();
     var prox = proximaEtapa(p), tit = tituloDoProg(p);
     var h = '';
+    if (S.isAdmin && S.pendentes > 0) {
+      h += '<section class="aviso-adm" role="status"><p>' + esc(tt('mel.pendentesAviso', { n: S.pendentes })) + '</p><button type="button" class="btn btn-pri btn-peq" data-act="ir" data-to="admin">' + esc(window.t('mel.pendentesVer')) + '</button></section>';
+    }
     // Coisa memorável: o nome do próximo ODÚ como inscrição.
     if (prox >= 0) {
       h += '<section class="hero" aria-labelledby="hero-t"><p class="hero-n" id="hero-t">' + esc(tt('lobby.etapaProgresso', { n: prox + 1 })) + '</p>' +
@@ -322,12 +327,33 @@
     });
     h += '</ul></section>';
 
+    h += '<section aria-labelledby="est-t"><h2 id="est-t">' + esc(window.t('mel.estudo')) + '</h2><p class="apoio">' + esc(window.t('mel.estudoDesc')) + '</p><button type="button" class="btn btn-sec" data-act="estudo">' + esc(window.t('mel.estudoTitulo')) + '</button></section>';
     var nCad = Object.keys(S.extras.revisao || {}).length;
     h += '<section aria-labelledby="cad-t"><h2 id="cad-t">' + esc(window.t('gam.caderno')) + '</h2>';
     if (nCad > 0) {
       h += '<p class="apoio">' + esc(tt('gam.cadernoQtd', { n: nCad })) + '</p><button type="button" class="btn btn-sec" data-act="revisar">' + esc(window.t('gam.revisar')) + '</button>';
     } else h += '<p class="apoio">' + esc(window.t('gam.cadernoVazio')) + '</p>';
     h += '</section>';
+    return h;
+  };
+  VIEWS.estudo = function () {
+    var d = S.dados, h = '<h1>' + esc(window.t('mel.estudo')) + '</h1>';
+    if (!d) return h + VIEWS.boot();
+    var i = S.estudoOdu;
+    if (i == null) {
+      h += '<p class="apoio">' + esc(window.t('mel.estudoEscolha')) + '</p><div class="grade" role="group" aria-label="' + esc(window.t('mel.estudoEscolha')) + '">';
+      for (var k = 0; k < 16; k++) {
+        var partes = codigoBaba(k).split(' '), pre = partes.shift(), resto = partes.join(' ');
+        h += '<button type="button" class="celula" lang="pt" data-estado="disponivel" data-act="estudoOdu" data-i="' + k + '"><span class="c-baba">' + esc(pre) + '</span><span class="c-odu">' + esc(resto) + '</span><span class="c-st">' + esc(window.t('mel.estudoQtd')) + '</span></button>';
+      }
+      return h + '</div><div class="links">' + linkBtn(window.t('app.voltar'), 'lobby') + '</div>';
+    }
+    h += '<p class="hero-odu" lang="pt">' + esc(codigoBaba(i)) + '</p><ol class="estudo-lista">';
+    d.questoes.filter(function (q) { return q.odu === i; }).forEach(function (q) {
+      h += '<li lang="pt"><span class="estudo-cod">' + esc(q.codigo) + '</span> ' + esc(q.texto) + '</li>';
+    });
+    h += '</ol><div class="acoes"><button type="button" class="btn btn-pri btn-bloco" data-act="etapa" data-i="' + i + '"' + (estadoEtapa(progAtual(), i) === 'bloqueada' ? ' disabled' : '') + '>' + esc(window.t('mel.estudoJogar')) + '</button>' +
+      '<button type="button" class="btn btn-sec btn-bloco" data-act="estudoLista">' + esc(window.t('mel.estudoVoltar')) + '</button></div>';
     return h;
   };
   function constanciaHtml() {
@@ -371,7 +397,7 @@
       '<div class="barra" aria-hidden="true"><i id="barra-i"></i></div>' + relogio +
       '<p class="enunciado" id="quiz-enun"></p><p class="maxima" id="quiz-max" lang="pt"></p>' +
       '<div class="alts" id="alts" role="group" aria-label="' + esc(window.t('quiz.alternativas')) + '"></div>' +
-      '<p class="sr-only" id="quiz-live" role="status" aria-live="assertive"></p>';
+      '<div class="certa-era" id="certa-era" hidden></div><p class="sr-only" id="quiz-live" role="status" aria-live="assertive"></p>';
   };
 
   function mostrarPergunta() {
@@ -385,7 +411,7 @@
     $('#alts').innerHTML = q.alternativas.map(function (a, k) {
       return '<button type="button" class="alt" lang="pt" data-act="resp" data-k="' + k + '"><span class="alt-t">' + esc(a) + '</span><span class="alt-r"></span></button>';
     }).join('');
-    $('#quiz-live').textContent = '';
+    $('#quiz-live').textContent = ''; $('#certa-era').hidden = true; $('#certa-era').innerHTML = '';
     if (p.tipo === 'awozito') { p.deadline = Date.now() + s.segundosPorPergunta * 1000; atualizarRelogio(); }
     else if (p.tipo === 'nivel') atualizarRelogio();
     if (p.pausadoEm) p.pausadoEm = Date.now(); // nova pergunta com o modal aberto: o relógio só corre depois
@@ -431,7 +457,13 @@
       botoes[q.correta].classList.add('acerto');
       if (k === null) botoes[q.correta].querySelector('.alt-r').textContent = window.t('quiz.correto');
     }
+    if (!ok) {
+      var ce = $('#certa-era');
+      ce.innerHTML = '<p class="certa-t">' + esc(window.t('mel.certaEra')) + '</p><p class="certa-cod" lang="pt">' + esc(q.alternativas[q.correta]) + '</p><p class="certa-max" lang="pt">' + esc(q.texto) + '</p>';
+      ce.hidden = false;
+    }
     live = k === null ? window.t('quiz.tempoEsgotou') : window.t(ok ? 'quiz.correto' : 'quiz.incorreto');
+    if (!ok) live += '. ' + window.t('mel.certaEra') + ' ' + q.alternativas[q.correta];
     $('#quiz-live').textContent = live;
     if (k === null) {
       var enun = $('#quiz-enun'); enun.textContent = window.t('quiz.tempoEsgotou'); enun.classList.add('alerta');
@@ -563,6 +595,11 @@
       if (S.view === 'ranking') renderMain(false);
     });
   }
+  function ultimaHtml(l) {
+    if (!l.ultTotal) return '';
+    var m = /^e(\d+)$/.exec(l.ultRotulo || ''), onde = m ? tt('quiz.etapa', { n: m[1], odu: nomeBaba(+m[1] - 1) }) : (NIVEL_ROTULO[l.ultRotulo] ? rotuloTitulo(NIVEL_ROTULO[l.ultRotulo]) : '');
+    return '<span class="rank-u" lang="pt">' + esc(tt('mel.ultimaJogada', { a: l.ultAcertos, t: l.ultTotal })) + (onde ? ' \u2014 ' + esc(onde) : '') + '</span>';
+  }
   VIEWS.ranking = function () {
     var h = '<h1>' + esc(window.t('ranking.titulo')) + '</h1>';
     if (S.rank.estado === 'carregando' || S.rank.estado === 'idle') return h + '<p class="carregando" role="status">' + esc(window.t('ranking.carregando')) + '</p>';
@@ -571,9 +608,9 @@
     h += '<ol class="rank">';
     S.rank.linhas.forEach(function (l) {
       var eu = l.uid === S.uid;
-      var det = l.titulo === 'awozito' ? tt('ranking.etapas', { n: l.etapas }) : tt('ranking.pontos', { n: l.pontuacao }) + (l.tempo ? ', ' + mmss(l.tempo) : '');
+      var det = l.titulo === 'nenhum' ? '' : l.titulo === 'awozito' ? tt('ranking.etapas', { n: l.etapas }) : tt('ranking.pontos', { n: l.pontuacao }) + (l.tempo ? ', ' + mmss(l.tempo) : '');
       h += '<li class="rank-l' + (eu ? ' eu' : '') + '"' + (eu ? ' aria-current="true"' : '') + '><span class="rank-p">' + esc(l.posicao) + '</span><span class="rank-n">' + esc(l.nomeExibicao) +
-        (eu ? ' <b class="voce">' + esc(window.t('ranking.voce')) + '</b>' : '') + '</span><span class="rank-t">' + esc(rotuloTitulo(l.titulo)) + '</span><span class="rank-d">' + esc(det) + '</span></li>';
+        (eu ? ' <b class="voce">' + esc(window.t('ranking.voce')) + '</b>' : '') + '</span><span class="rank-t">' + esc(l.titulo === 'nenhum' ? window.t('mel.semTituloRank') : rotuloTitulo(l.titulo)) + '</span><span class="rank-d">' + esc(det) + '</span>' + ultimaHtml(l) + '</li>';
     });
     return h + '</ol><button type="button" class="btn btn-sec" data-act="atualizarRanking">' + esc(window.t('ranking.atualizar')) + '</button>';
   };
@@ -606,6 +643,14 @@
   };
 
   /* ------------------------------------------------------------------ admin */
+  function contarPendentes() {
+    if (!S.isAdmin || !window.DB.listarUsuarios) return;
+    window.DB.listarUsuarios('pending').then(function (r) {
+      S.pendentes = r && r.ok ? (r.usuarios || []).length : 0;
+      if (S.view === 'lobby') renderMain(false);
+      renderNav();
+    }, function () { /* aviso é opcional */ });
+  }
   function carregarAdmin() {
     if (!S.isAdmin) return;
     S.admin.estado = 'carregando'; renderMain(false);
@@ -691,6 +736,14 @@
       var inp = document.getElementById(el.dataset.alvo); if (inp) inp.type = mostrar ? 'text' : 'password';
     },
     sairConta: function () { window.Auth.sair(); },
+    avisarAdmin: function () {
+      var u = S.auth && S.auth.user, per = S.perfil || {};
+      var msg = tt('mel.avisarMsg', { nome: per.nome || '', email: (u && u.email) || per.email || '' });
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    },
+    estudo: function () { carregarDados().then(function () { S.estudoOdu = null; go('estudo'); }, function () { aviso(window.t('app.erroDados')); }); },
+    estudoOdu: function (el) { S.estudoOdu = +el.dataset.i; render(true); },
+    estudoLista: function () { S.estudoOdu = null; render(true); },
     verificar: function () {
       var fim = function () { if (S.view === 'espera') aviso(window.t('espera.aindaPendente')); };
       if (window.Auth.verificar) window.Auth.verificar().then(fim, fim); else fim();
@@ -727,7 +780,7 @@
   function acaoAdmin(fn, el, msg) {
     el.disabled = true;
     window.DB[fn](el.dataset.uid).then(function (r) {
-      if (r && r.ok) { aviso(window.t(msg)); carregarAdmin(); }
+      if (r && r.ok) { aviso(window.t(msg)); carregarAdmin(); contarPendentes(); }
       else { el.disabled = false; aviso(erroTxt((r && r.erro) || 'erros.generico')); }
     });
   }
@@ -832,7 +885,7 @@
 
   /* ------------------------------------------------------------------ autenticação e roteamento */
   function limparSessaoLocal() {
-    pararTimer(); S.play = null; S.res = null; S.prog = null; S.uid = null; S.perfil = null; S.isAdmin = false;
+    pararTimer(); S.play = null; S.res = null; S.prog = null; S.uid = null; S.perfil = null; S.isAdmin = false; S.pendentes = 0; S.estudoOdu = null;
     S.extras = { constancia: null, revisao: {} }; S.rank = { estado: 'idle', linhas: [], erro: '' };
     S.admin = { aba: 'pending', estado: 'idle', lista: [], erro: '' };
   }
@@ -863,7 +916,7 @@
         if (!r || !r.ok) { S.erroTela = erroTxt((r && r.erro) || 'erros.generico'); S.uid = null; go('erro'); return; }
         S.prog = r.progresso;
         var ex = window.DB.carregarExtras(uid); S.extras = ex || S.extras;
-        go('lobby');
+        go('lobby'); contarPendentes();
       }, function () { if (token !== S.carregandoToken) return; S.erroTela = window.t('app.erroDados'); S.uid = null; go('erro'); });
     }
   }

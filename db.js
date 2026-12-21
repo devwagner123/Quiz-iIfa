@@ -73,25 +73,41 @@
   function docRanking(linha) {
     return {
       nomeExibicao: linha.nomeExibicao, titulo: linha.titulo, pontuacao: linha.pontuacao,
-      etapas: linha.etapas, tempo: linha.tempo, atualizadoEm: agora()
+      etapas: linha.etapas, tempo: linha.tempo,
+      ultRotulo: linha.ultRotulo, ultAcertos: linha.ultAcertos, ultTotal: linha.ultTotal, atualizadoEm: agora()
     };
+  }
+  /** Linha do ranking para QUALQUER jogador que já jogou: sem título ainda = 'nenhum'.
+   *  `ult` = última jogada { rotulo:'e1'..'e16'|'init'|..., acertos, total }; sem ela, mantém a do doc anterior. */
+  function linhaCompleta(prog, perfil, ult, anterior) {
+    var l = GR.linhaRanking(prog, perfil) || {
+      nomeExibicao: GR.nomeExibicao(perfil.nome, perfil.odu), titulo: 'nenhum', pontuacao: 0, etapas: 0, tempo: 0
+    };
+    var u = ult || (anterior && typeof anterior.ultTotal === 'number'
+      ? { rotulo: anterior.ultRotulo, acertos: anterior.ultAcertos, total: anterior.ultTotal } : { rotulo: '', acertos: 0, total: 0 });
+    l.ultRotulo = u.rotulo; l.ultAcertos = u.acertos; l.ultTotal = u.total;
+    return l;
+  }
+  function ultimaDe(resultado) {
+    if (resultado.tipo === 'awozito') return { rotulo: 'e' + (resultado.etapa + 1), acertos: resultado.acertos, total: GR.PERGUNTAS_ETAPA || 16 };
+    return { rotulo: resultado.nivel, acertos: resultado.acertos, total: GR.NIVEIS[resultado.nivel].perguntas };
   }
 
   /** Transação padrão: lê users + progress, deixa `fn(atual)` devolver o novo progresso
    *  (e dados extras), grava progress + ranking juntos. */
-  function transacaoProgresso(uid, fn) {
+  function transacaoProgresso(uid, fn, ult) {
     var saida = null;
     return db.runTransaction(function (tx) {
-      return Promise.all([tx.get(ref('users', uid)), tx.get(ref('progress', uid))]).then(function (r) {
-        var us = r[0], ps = r[1];
+      return Promise.all([tx.get(ref('users', uid)), tx.get(ref('progress', uid)), tx.get(ref('ranking', uid))]).then(function (r) {
+        var us = r[0], ps = r[1], rk0 = r[2];
         if (!us.exists) { var err = new Error('sem perfil'); err.code = 'x-noprofile'; throw err; }
         var atual = GR.normalizarProgresso(ps.exists ? ps.data() : null);
         var res = fn(atual) || {};
         var novo = GR.normalizarProgresso(res.progresso || atual);
         var perfil = us.data();
         tx.set(ref('progress', uid), docProgresso(novo));
-        var linha = GR.linhaRanking(novo, { nome: perfil.nome, odu: perfil.odu });
-        if (linha) tx.set(ref('ranking', uid), docRanking(linha));
+        var linha = linhaCompleta(novo, { nome: perfil.nome, odu: perfil.odu }, ult, rk0.exists ? rk0.data() : null);
+        tx.set(ref('ranking', uid), docRanking(linha));
         saida = { res: res, progresso: novo, ranking: linha };
       });
     }).then(function () { return saida; });
@@ -121,7 +137,7 @@
       if (resultado.tipo === 'awozito') return GR.aplicarResultadoAwozito(atual, resultado.etapa, resultado.acertos, resultado.tempo);
       if (resultado.tipo === 'nivel') return GR.aplicarResultadoNivel(atual, resultado.nivel, resultado.acertos, resultado.tempo);
       throw new Error('resultado.tipo invalido');
-    }).then(function (s) {
+    }, (resultado.tipo === 'awozito' || resultado.tipo === 'nivel') ? ultimaDe(resultado) : null).then(function (s) {
       return {
         ok: true, progresso: s.progresso, ranking: s.ranking, eventos: s.res,
         medalhasNovas: GR.medalhasNovas(antes, s.progresso)
@@ -146,12 +162,12 @@
     if (!pronto()) return semPronto();
     if (!uid) return Promise.resolve(falha('err.auth.not-signed-in'));
     return db.runTransaction(function (tx) {
-      return Promise.all([tx.get(ref('users', uid)), tx.get(ref('progress', uid))]).then(function (r) {
+      return Promise.all([tx.get(ref('users', uid)), tx.get(ref('progress', uid)), tx.get(ref('ranking', uid))]).then(function (r) {
         if (!r[0].exists) { var err = new Error('sem perfil'); err.code = 'x-noprofile'; throw err; }
         if (!r[1].exists) return null; // nunca jogou: sem linha
         var perfil = r[0].data();
-        var linha = GR.linhaRanking(GR.normalizarProgresso(r[1].data()), { nome: perfil.nome, odu: perfil.odu });
-        if (linha) tx.set(ref('ranking', uid), docRanking(linha));
+        var linha = linhaCompleta(GR.normalizarProgresso(r[1].data()), { nome: perfil.nome, odu: perfil.odu }, null, r[2].exists ? r[2].data() : null);
+        tx.set(ref('ranking', uid), docRanking(linha));
         return linha;
       });
     }).then(function (linha) { return { ok: true, ranking: linha || null }; }, mapErro);

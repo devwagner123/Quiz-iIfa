@@ -136,7 +136,7 @@ button:disabled { cursor: default; }
 
 /* ---------- ranking ---------- */
 .rank { list-style: none; margin: 0 0 var(--sp-5); padding: 0; }
-.rank-l { display: grid; grid-template-columns: 40px 1fr auto; grid-template-areas: "p n t" "p d d"; column-gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--verde-600); }
+.rank-l { display: grid; grid-template-columns: 40px 1fr auto; grid-template-areas: "p n t" "p d d" "p u u"; column-gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--verde-600); }
 .rank-l.eu { background: var(--verde-700); padding-left: var(--sp-2); padding-right: var(--sp-2); border-left: 4px solid var(--amarelo); }
 .rank-p { grid-area: p; font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.375rem; text-align: right; }
 .rank-n { grid-area: n; font-weight: 700; overflow-wrap: anywhere; }
@@ -183,3 +183,17 @@ button:disabled { cursor: default; }
   .anel.perigo .anel-n, .spinner { animation: none; }
   .btn, .alt, .celula, .barra i, .aviso { transition: none; }
 }
+
+/* Rodada 2: pendentes, erro didático, modo estudo */
+.badge { display: inline-block; min-width: 22px; padding: 0 6px; margin-left: 6px; border-radius: 11px; background: #d62828; color: #fff; font-size: var(--fs-sm); font-weight: 700; line-height: 22px; text-align: center; }
+.aviso-adm { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-4); border: 2px solid var(--amarelo); border-radius: var(--raio-sm); }
+.aviso-adm p { margin: 0; font-weight: 700; }
+.certa-era { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 2px solid var(--amarelo); border-radius: var(--raio-sm); }
+.certa-era p { margin: 0 0 var(--sp-2); }
+.certa-t { color: var(--branco-72); font-size: var(--fs-sm); }
+.certa-cod { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.25rem; color: var(--amarelo); }
+.certa-max { font-size: var(--fs-sm); }
+.estudo-lista { margin: 0 0 var(--sp-4); padding-left: var(--sp-5); }
+.estudo-lista li { margin-bottom: var(--sp-3); line-height: 1.5; }
+.estudo-cod { display: block; color: var(--amarelo); font-size: var(--fs-sm); font-weight: 700; }
+.rank-u { grid-area: u; color: var(--branco-72); font-size: var(--fs-sm); }

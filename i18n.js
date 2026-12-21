@@ -277,3 +277,40 @@
     });
   });
 })();
+
+/* Melhorias (rodada 2): aviso de pendentes, modo estudo, erro didático, cadastro mais claro. Grupo novo: mel. */
+(function () {
+  var mel = {
+    pt: {
+      semTituloRank: 'Sem título ainda', ultimaJogada: 'Última jogada: {a}/{t} acertos',
+      certaEra: 'A resposta certa era:', pendentesAviso: '{n} cadastro(s) aguardando sua aprovação', pendentesVer: 'Ver cadastros',
+      avisarAdmin: 'Avisar o administrador', avisarMsg: 'Olá! Criei minha conta no Ifáorí com o nome {nome} e o e-mail {email}. Pode aprovar, por favor?',
+      avisarAjuda: 'Abre o WhatsApp com uma mensagem pronta. Escolha o contato do administrador.',
+      estudo: 'Modo estudo', estudoDesc: 'Leia as 16 máximas de cada ODÚ, sem tempo e sem pontuação.', estudoTitulo: 'Estudar', estudoEscolha: 'Escolha um ODÚ para ler',
+      estudoVoltar: 'Voltar à lista', estudoJogar: 'Jogar esta etapa', estudoQtd: '16 máximas', estudoCodigo: 'Código: {codigo}',
+      nomeExemplo: 'Ex.: Wagner', nomeRanking: 'Este nome aparece para todos no ranking. Use o nome pelo qual os irmãos te conhecem.',
+      emailReal: 'Use um e-mail real: é nele que chega o link para recuperar a senha.', aprovacao: 'Depois de criar a conta, o administrador precisa aprovar seu acesso.'
+    },
+    es: {
+      semTituloRank: 'Todavía sin título', ultimaJogada: 'Última jugada: {a}/{t} aciertos',
+      certaEra: 'La respuesta correcta era:', pendentesAviso: '{n} registro(s) esperando tu aprobación', pendentesVer: 'Ver registros',
+      avisarAdmin: 'Avisar al administrador', avisarMsg: '¡Hola! Creé mi cuenta en Ifáorí con el nombre {nome} y el correo {email}. ¿Puedes aprobarla, por favor?',
+      avisarAjuda: 'Abre WhatsApp con un mensaje listo. Elige el contacto del administrador.',
+      estudo: 'Modo estudio', estudoDesc: 'Lee las 16 máximas de cada ODÚ, sin tiempo y sin puntuación.', estudoTitulo: 'Estudiar', estudoEscolha: 'Elige un ODÚ para leer',
+      estudoVoltar: 'Volver a la lista', estudoJogar: 'Jugar esta etapa', estudoQtd: '16 máximas', estudoCodigo: 'Código: {codigo}',
+      nomeExemplo: 'Ej.: Wagner', nomeRanking: 'Este nombre lo ven todos en el ranking. Usa el nombre con el que te conocen los hermanos.',
+      emailReal: 'Usa un correo real: ahí llega el enlace para recuperar la contraseña.', aprovacao: 'Después de crear la cuenta, el administrador debe aprobar tu acceso.'
+    },
+    en: {
+      semTituloRank: 'No title yet', ultimaJogada: 'Last game: {a}/{t} correct',
+      certaEra: 'The correct answer was:', pendentesAviso: '{n} registration(s) waiting for your approval', pendentesVer: 'View registrations',
+      avisarAdmin: 'Notify the administrator', avisarMsg: 'Hi! I created my Ifáorí account with the name {nome} and the email {email}. Could you approve it, please?',
+      avisarAjuda: 'Opens WhatsApp with a ready message. Pick the administrator\'s contact.',
+      estudo: 'Study mode', estudoDesc: 'Read the 16 maxims of each ODÙ, with no timer and no score.', estudoTitulo: 'Study', estudoEscolha: 'Choose an ODÙ to read',
+      estudoVoltar: 'Back to the list', estudoJogar: 'Play this stage', estudoQtd: '16 maxims', estudoCodigo: 'Code: {codigo}',
+      nomeExemplo: 'E.g.: Wagner', nomeRanking: 'Everyone sees this name in the ranking. Use the name your brothers know you by.',
+      emailReal: 'Use a real email: the password reset link is sent there.', aprovacao: 'After you create the account, the administrator must approve your access.'
+    }
+  };
+  ['pt', 'es', 'en'].forEach(function (l) { window.I18N[l].mel = mel[l]; });
+})();

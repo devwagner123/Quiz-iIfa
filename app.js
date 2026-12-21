@@ -121,7 +121,13 @@
   var NOMES_IDIOMA = { pt: 'Português (Brasil)', es: 'Español (Cuba)', en: 'English (US)' };
 
   /* ------------------------------------------------------------------ navegação / renderização */
+  // Awozito: só Babalawo (e o admin). Quem ainda não tem grau não fica bloqueado.
+  function podeAwozito() {
+    var g = S.perfil && S.perfil.grau;
+    return !g || g === 'babalawo' || !!S.isAdmin;
+  }
   function go(view) {
+    if (view === 'lobby' && S.auth && S.auth.status === 'approved' && S.perfil && !podeAwozito()) view = 'tradicao';
     S.view = view;
     render(true);
   }
@@ -144,14 +150,15 @@
       '<div class="idiomas" role="group" aria-label="' + esc(window.t('app.idioma')) + '">' + bs + '</div></div>';
     $('#pular').textContent = window.t('app.pular');
   }
-  var VIEWS_COM_NAV = ['lobby', 'ranking', 'perfil', 'admin', 'resultado', 'estudo'];
+  var VIEWS_COM_NAV = ['lobby', 'tradicao', 'ranking', 'perfil', 'admin', 'resultado', 'estudo'];
   function renderNav() {
     var nav = $('#nav');
     var mostrar = VIEWS_COM_NAV.indexOf(S.view) >= 0 && S.auth && S.auth.status === 'approved';
     nav.hidden = !mostrar;
     document.body.classList.toggle('com-nav', mostrar);
     if (!mostrar) return;
-    var itens = [['lobby', 'nav.inicio'], ['ranking', 'nav.ranking'], ['perfil', 'nav.perfil']];
+    var itens = [['tradicao', 'mel.navTradicao'], ['ranking', 'nav.ranking'], ['perfil', 'nav.perfil']];
+    if (podeAwozito()) itens.unshift(['lobby', 'mel.navAwozito']);
     if (S.isAdmin) itens.push(['admin', 'nav.admin']);
     var atual = (S.view === 'resultado' || S.view === 'estudo') ? 'lobby' : S.view;
     nav.setAttribute('aria-label', window.t('nav.principal'));
@@ -348,6 +355,11 @@
     } else h += '<p class="apoio">' + esc(window.t('gam.cadernoVazio')) + '</p>';
     h += '</section>';
     return h;
+  };
+  VIEWS.tradicao = function () {
+    return '<h1>' + esc(window.t('mel.tradTitulo')) + '</h1><p class="lead">' + esc(window.t('mel.tradDesc')) + '</p>' +
+      '<section class="hero"><p class="hero-n">' + esc(window.t('mel.tradEmBreve')) + '</p><p class="apoio">' + esc(window.t('mel.tradEmBreveDesc')) + '</p></section>' +
+      '<p class="apoio rodape-pesquisa">' + esc(window.t('mel.tradRodape')) + '</p>';
   };
   VIEWS.estudo = function () {
     var d = S.dados, h = '<h1>' + esc(window.t('mel.estudo')) + '</h1>';

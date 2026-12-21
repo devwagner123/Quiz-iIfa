@@ -341,3 +341,12 @@
     window.I18N[l].err.whats = { invalid: t[l][2] };
   });
 })();
+
+(function () {
+  var t = {
+    pt: { navAwozito: 'Awozito', navTradicao: 'Tradição', tradTitulo: 'Tradição Ifá Afro-Cubana', tradDesc: 'Quiz de estudo sobre a história, os fundamentos e os grandes sacerdotes da nossa linhagem. Para toda a família de iniciados.', tradEmBreve: 'Em preparação', tradEmBreveDesc: 'As perguntas estão sendo revisadas. Em breve você joga aqui.', tradRodape: 'Base de pesquisa: Livreta Básica de Ifá, Egbé Ifáorí.' },
+    es: { navAwozito: 'Awozito', navTradicao: 'Tradición', tradTitulo: 'Tradición de Ifá Afrocubana', tradDesc: 'Quiz de estudio sobre la historia, los fundamentos y los grandes sacerdotes de nuestro linaje. Para toda la familia de iniciados.', tradEmBreve: 'En preparación', tradEmBreveDesc: 'Las preguntas se están revisando. Pronto podrás jugar aquí.', tradRodape: 'Base de investigación: Livreta Básica de Ifá, Egbé Ifáorí.' },
+    en: { navAwozito: 'Awozito', navTradicao: 'Tradition', tradTitulo: 'Afro-Cuban Ifá Tradition', tradDesc: 'A study quiz on the history, foundations and great priests of our lineage. For the whole family of initiates.', tradEmBreve: 'Coming soon', tradEmBreveDesc: 'The questions are being reviewed. You will be able to play here soon.', tradRodape: 'Research base: Livreta Básica de Ifá, Egbé Ifáorí.' }
+  };
+  ['pt', 'es', 'en'].forEach(function (l) { Object.keys(t[l]).forEach(function (k) { window.I18N[l].mel[k] = t[l][k]; }); });
+})();

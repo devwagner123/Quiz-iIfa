@@ -199,3 +199,5 @@ button:disabled { cursor: default; }
 .rank-u { grid-area: u; color: var(--branco-72); font-size: var(--fs-sm); }
 .u-grau { flex-basis: 100%; margin-top: var(--sp-2); }
 .u-grau select, .campo select { min-height: 44px; font: inherit; padding: 0 var(--sp-3); }
+
+.rodape-pesquisa { margin-top: var(--sp-6); text-align: center; font-style: italic; }

@@ -3,7 +3,7 @@
    Marcadores {x} são substituídos por quem chama (ex.: t('quiz.progresso') -> troque {n} e {total}). */
 (function () {
   var pt = {
-    app: { nome: 'Ifáorí', subtitulo: 'Código Ético dos ODÚs Ifá', idioma: 'Idioma', carregando: 'Carregando...', voltar: 'Voltar', cancelar: 'Cancelar', salvar: 'Salvar', confirmar: 'Confirmar', fechar: 'Fechar', sim: 'Sim', nao: 'Não', sair: 'Sair', tentarNovamente: 'Tentar novamente', semConexao: 'Sem conexão. Verifique a internet e tente de novo.' },
+    app: { nome: 'Odù Ifá', subtitulo: 'Estude Ifá jogando', idioma: 'Idioma', carregando: 'Carregando...', voltar: 'Voltar', cancelar: 'Cancelar', salvar: 'Salvar', confirmar: 'Confirmar', fechar: 'Fechar', sim: 'Sim', nao: 'Não', sair: 'Sair', tentarNovamente: 'Tentar novamente', semConexao: 'Sem conexão. Verifique a internet e tente de novo.' },
     login: { titulo: 'Entrar', email: 'E-mail', senha: 'Senha', mostrarSenha: 'Mostrar senha', ocultarSenha: 'Ocultar senha', entrar: 'Entrar', esqueci: 'Esqueci a senha', semConta: 'Ainda não tem conta?', criarConta: 'Criar conta' },
     cadastro: { titulo: 'Criar conta', nome: 'Nome', nomeAjuda: 'Como você aparece no ranking.', odu: 'Seu ODÚ (opcional)', oduAjuda: 'Aparece como "Nome — ODÚ".', email: 'E-mail', senha: 'Senha', confirmarSenha: 'Repita a senha', criar: 'Criar conta', jaTem: 'Já tem conta?', senhasDiferentes: 'As senhas não são iguais.', nomeObrigatorio: 'Informe seu nome.' },
     esqueci: { titulo: 'Recuperar senha', instrucao: 'Informe o e-mail da conta. Enviaremos um link para criar uma nova senha.', enviar: 'Enviar link', enviado: 'Link enviado. Confira sua caixa de entrada e o spam.', voltarLogin: 'Voltar para entrar' },
@@ -19,7 +19,7 @@
   };
 
   var es = {
-    app: { nome: 'Ifáorí', subtitulo: 'Código Ético de los ODÚs Ifá', idioma: 'Idioma', carregando: 'Cargando...', voltar: 'Volver', cancelar: 'Cancelar', salvar: 'Guardar', confirmar: 'Confirmar', fechar: 'Cerrar', sim: 'Sí', nao: 'No', sair: 'Salir', tentarNovamente: 'Intentar de nuevo', semConexao: 'Sin conexión. Revisa el internet e intenta otra vez.' },
+    app: { nome: 'Odù Ifá', subtitulo: 'Estudia Ifá jugando', idioma: 'Idioma', carregando: 'Cargando...', voltar: 'Volver', cancelar: 'Cancelar', salvar: 'Guardar', confirmar: 'Confirmar', fechar: 'Cerrar', sim: 'Sí', nao: 'No', sair: 'Salir', tentarNovamente: 'Intentar de nuevo', semConexao: 'Sin conexión. Revisa el internet e intenta otra vez.' },
     login: { titulo: 'Entrar', email: 'Correo electrónico', senha: 'Contraseña', mostrarSenha: 'Mostrar contraseña', ocultarSenha: 'Ocultar contraseña', entrar: 'Entrar', esqueci: 'Olvidé mi contraseña', semConta: '¿Todavía no tienes cuenta?', criarConta: 'Crear cuenta' },
     cadastro: { titulo: 'Crear cuenta', nome: 'Nombre', nomeAjuda: 'Cómo apareces en el ranking.', odu: 'Tu ODÚ (opcional)', oduAjuda: 'Aparece como "Nombre — ODÚ".', email: 'Correo electrónico', senha: 'Contraseña', confirmarSenha: 'Repite la contraseña', criar: 'Crear cuenta', jaTem: '¿Ya tienes cuenta?', senhasDiferentes: 'Las contraseñas no coinciden.', nomeObrigatorio: 'Escribe tu nombre.' },
     esqueci: { titulo: 'Recuperar contraseña', instrucao: 'Escribe el correo de tu cuenta. Te enviaremos un enlace para crear una contraseña nueva.', enviar: 'Enviar enlace', enviado: 'Enlace enviado. Revisa tu bandeja de entrada y el spam.', voltarLogin: 'Volver a entrar' },
@@ -35,7 +35,7 @@
   };
 
   var en = {
-    app: { nome: 'Ifáorí', subtitulo: 'Ethical Code of the Ifá ODÙs', idioma: 'Language', carregando: 'Loading...', voltar: 'Back', cancelar: 'Cancel', salvar: 'Save', confirmar: 'Confirm', fechar: 'Close', sim: 'Yes', nao: 'No', sair: 'Exit', tentarNovamente: 'Try again', semConexao: 'No connection. Check your internet and try again.' },
+    app: { nome: 'Odù Ifá', subtitulo: 'Study Ifá by playing', idioma: 'Language', carregando: 'Loading...', voltar: 'Back', cancelar: 'Cancel', salvar: 'Save', confirmar: 'Confirm', fechar: 'Close', sim: 'Yes', nao: 'No', sair: 'Exit', tentarNovamente: 'Try again', semConexao: 'No connection. Check your internet and try again.' },
     login: { titulo: 'Sign in', email: 'Email', senha: 'Password', mostrarSenha: 'Show password', ocultarSenha: 'Hide password', entrar: 'Sign in', esqueci: 'Forgot password', semConta: "Don't have an account yet?", criarConta: 'Create account' },
     cadastro: { titulo: 'Create account', nome: 'Name', nomeAjuda: 'How you appear in the ranking.', odu: 'Your ODÙ (optional)', oduAjuda: 'Shown as "Name — ODÙ".', email: 'Email', senha: 'Password', confirmarSenha: 'Repeat password', criar: 'Create account', jaTem: 'Already have an account?', senhasDiferentes: "The passwords don't match.", nomeObrigatorio: 'Enter your name.' },
     esqueci: { titulo: 'Reset password', instrucao: "Enter your account email. We'll send a link to set a new password.", enviar: 'Send link', enviado: 'Link sent. Check your inbox and spam folder.', voltarLogin: 'Back to sign in' },
@@ -284,7 +284,7 @@
     pt: {
       semTituloRank: 'Sem título ainda', ultimaJogada: 'Última jogada: {a}/{t} acertos',
       certaEra: 'A resposta certa era:', pendentesAviso: '{n} cadastro(s) aguardando sua aprovação', pendentesVer: 'Ver cadastros',
-      avisarAdmin: 'Avisar o administrador', avisarMsg: 'Olá! Criei minha conta no Ifáorí com o nome {nome} e o e-mail {email}. Pode aprovar, por favor?',
+      avisarAdmin: 'Avisar o administrador', avisarMsg: 'Olá! Criei minha conta no Odù Ifá com o nome {nome} e o e-mail {email}. Pode aprovar, por favor?',
       avisarAjuda: 'Abre o WhatsApp com uma mensagem pronta. Escolha o contato do administrador.',
       estudo: 'Modo estudo', estudoDesc: 'Leia as 16 máximas de cada ODÚ, sem tempo e sem pontuação.', estudoTitulo: 'Estudar', estudoEscolha: 'Escolha um ODÚ para ler',
       estudoVoltar: 'Voltar à lista', estudoJogar: 'Jogar esta etapa', estudoQtd: '16 máximas', estudoCodigo: 'Código: {codigo}',
@@ -294,7 +294,7 @@
     es: {
       semTituloRank: 'Todavía sin título', ultimaJogada: 'Última jugada: {a}/{t} aciertos',
       certaEra: 'La respuesta correcta era:', pendentesAviso: '{n} registro(s) esperando tu aprobación', pendentesVer: 'Ver registros',
-      avisarAdmin: 'Avisar al administrador', avisarMsg: '¡Hola! Creé mi cuenta en Ifáorí con el nombre {nome} y el correo {email}. ¿Puedes aprobarla, por favor?',
+      avisarAdmin: 'Avisar al administrador', avisarMsg: '¡Hola! Creé mi cuenta en Odù Ifá con el nombre {nome} y el correo {email}. ¿Puedes aprobarla, por favor?',
       avisarAjuda: 'Abre WhatsApp con un mensaje listo. Elige el contacto del administrador.',
       estudo: 'Modo estudio', estudoDesc: 'Lee las 16 máximas de cada ODÚ, sin tiempo y sin puntuación.', estudoTitulo: 'Estudiar', estudoEscolha: 'Elige un ODÚ para leer',
       estudoVoltar: 'Volver a la lista', estudoJogar: 'Jugar esta etapa', estudoQtd: '16 máximas', estudoCodigo: 'Código: {codigo}',
@@ -304,7 +304,7 @@
     en: {
       semTituloRank: 'No title yet', ultimaJogada: 'Last game: {a}/{t} correct',
       certaEra: 'The correct answer was:', pendentesAviso: '{n} registration(s) waiting for your approval', pendentesVer: 'View registrations',
-      avisarAdmin: 'Notify the administrator', avisarMsg: 'Hi! I created my Ifáorí account with the name {nome} and the email {email}. Could you approve it, please?',
+      avisarAdmin: 'Notify the administrator', avisarMsg: 'Hi! I created my Odù Ifá account with the name {nome} and the email {email}. Could you approve it, please?',
       avisarAjuda: 'Opens WhatsApp with a ready message. Pick the administrator\'s contact.',
       estudo: 'Study mode', estudoDesc: 'Read the 16 maxims of each ODÙ, with no timer and no score.', estudoTitulo: 'Study', estudoEscolha: 'Choose an ODÙ to read',
       estudoVoltar: 'Back to the list', estudoJogar: 'Play this stage', estudoQtd: '16 maxims', estudoCodigo: 'Code: {codigo}',

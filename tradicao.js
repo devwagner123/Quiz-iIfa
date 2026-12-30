@@ -54,7 +54,7 @@
       etapa: 'Etapa', perguntas: 'perguntas', meta: 'Para abrir a próxima etapa: {n} acertos.', bloqueada: 'Termine a etapa anterior para abrir.', aprovada: 'Concluída',
       disponivel: 'Disponível', melhor: 'Seu melhor: {a} de {t}', jogar: 'Jogar', jogarDeNovo: 'Jogar de novo', pontos: 'pontos', etapasOk: 'etapas concluídas',
       carregando: 'Carregando as perguntas...', erro: 'Não foi possível carregar as perguntas.', semConteudo: 'As perguntas desta área ainda não foram publicadas. Fale com o administrador.',
-      tentar: 'Tentar novamente', sair: 'Sair', pergunta: 'Pergunta {n} de {t}', certo: 'Certo!', errado: 'Não foi dessa vez.', certaEra: 'A resposta certa era:', continuar: 'Continuar', verResultado: 'Ver resultado',
+      tentar: 'Tentar novamente', comecar: 'Começar', sair: 'Sair', pergunta: 'Pergunta {n} de {t}', certo: 'Certo!', errado: 'Não foi dessa vez.', certaEra: 'A resposta certa era:', continuar: 'Continuar', verResultado: 'Ver resultado',
       fonte: 'Fonte', resAprov: 'Etapa concluída!', resReprov: 'Quase lá. Releia a explicação e tente de novo.', acertos: '{a} de {t} acertos', precisa: 'Para passar: {n} acertos.',
       salvando: 'Salvando...', erroSalvar: 'Não foi possível salvar o resultado.', proxima: 'Próxima etapa', voltar: 'Voltar às etapas', verRanking: 'Ver ranking', semFoto: '',
       rankTitulo: 'Ranking da Tradição', rankVazio: 'Ninguém jogou ainda.', rankPontos: '{n} pontos', rankEtapas: '{n} etapas', ultima: 'Última jogada: {a}/{t}', voce: 'você',
@@ -67,7 +67,7 @@
       etapa: 'Etapa', perguntas: 'preguntas', meta: 'Para abrir la siguiente etapa: {n} aciertos.', bloqueada: 'Termina la etapa anterior para abrir.', aprovada: 'Completada',
       disponivel: 'Disponible', melhor: 'Tu mejor: {a} de {t}', jogar: 'Jugar', jogarDeNovo: 'Jugar de nuevo', pontos: 'puntos', etapasOk: 'etapas completadas',
       carregando: 'Cargando las preguntas...', erro: 'No se pudieron cargar las preguntas.', semConteudo: 'Las preguntas de esta área aún no fueron publicadas. Habla con el administrador.',
-      tentar: 'Intentar de nuevo', sair: 'Salir', pergunta: 'Pregunta {n} de {t}', certo: '¡Correcto!', errado: 'No fue esta vez.', certaEra: 'La respuesta correcta era:', continuar: 'Continuar', verResultado: 'Ver resultado',
+      tentar: 'Intentar de nuevo', comecar: 'Empezar', sair: 'Salir', pergunta: 'Pregunta {n} de {t}', certo: '¡Correcto!', errado: 'No fue esta vez.', certaEra: 'La respuesta correcta era:', continuar: 'Continuar', verResultado: 'Ver resultado',
       fonte: 'Fuente', resAprov: '¡Etapa completada!', resReprov: 'Casi. Relee la explicación e inténtalo de nuevo.', acertos: '{a} de {t} aciertos', precisa: 'Para pasar: {n} aciertos.',
       salvando: 'Guardando...', erroSalvar: 'No se pudo guardar el resultado.', proxima: 'Siguiente etapa', voltar: 'Volver a las etapas', verRanking: 'Ver ranking', semFoto: '',
       rankTitulo: 'Ranking de la Tradición', rankVazio: 'Nadie ha jugado aún.', rankPontos: '{n} puntos', rankEtapas: '{n} etapas', ultima: 'Última jugada: {a}/{t}', voce: 'tú',
@@ -80,7 +80,7 @@
       etapa: 'Stage', perguntas: 'questions', meta: 'To open the next stage: {n} correct answers.', bloqueada: 'Finish the previous stage to open.', aprovada: 'Completed',
       disponivel: 'Available', melhor: 'Your best: {a} of {t}', jogar: 'Play', jogarDeNovo: 'Play again', pontos: 'points', etapasOk: 'stages completed',
       carregando: 'Loading questions...', erro: 'Could not load the questions.', semConteudo: 'The questions for this area have not been published yet. Contact the administrator.',
-      tentar: 'Try again', sair: 'Quit', pergunta: 'Question {n} of {t}', certo: 'Correct!', errado: 'Not this time.', certaEra: 'The correct answer was:', continuar: 'Continue', verResultado: 'See result',
+      tentar: 'Try again', comecar: 'Start', sair: 'Quit', pergunta: 'Question {n} of {t}', certo: 'Correct!', errado: 'Not this time.', certaEra: 'The correct answer was:', continuar: 'Continue', verResultado: 'See result',
       fonte: 'Source', resAprov: 'Stage completed!', resReprov: 'Almost there. Reread the explanation and try again.', acertos: '{a} of {t} correct', precisa: 'To pass: {n} correct.',
       salvando: 'Saving...', erroSalvar: 'Could not save the result.', proxima: 'Next stage', voltar: 'Back to stages', verRanking: 'See ranking', semFoto: '',
       rankTitulo: 'Tradition ranking', rankVazio: 'Nobody has played yet.', rankPontos: '{n} points', rankEtapas: '{n} stages', ultima: 'Last game: {a}/{t}', voce: 'you',
@@ -177,14 +177,20 @@
     var c = T.conteudo, m = melhor(), tot = totais(c, m);
     h += '<dl class="resumo"><div><dt>' + esc(L('pontos')) + '</dt><dd>' + tot.pontos + '</dd></div><div><dt>' + esc(L('etapasOk')) + '</dt><dd>' + tot.etapas + '/' + c.etapas.length + '</dd></div></dl>';
     h += '<ol class="trad-etapas">';
+    var DX = [0, 54, 86, 54, 0, -54, -86, -54];
+    var ICO = {
+      concluida: '<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#ffd21f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      disponivel: '<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z" fill="#06281d"/></svg>',
+      bloqueada: '<svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#9aa8a1"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#9aa8a1" stroke-width="2.5"/></svg>'
+    };
     c.etapas.forEach(function (et, i) {
       var n = qtdEtapa(c, i), lib = desbloqueada(c, m, i), ok = etapaAprovada(m['e' + i], n, c.aprovacao), mb = Math.min(+m['e' + i] || 0, n);
       var estado = ok ? 'concluida' : lib ? 'disponivel' : 'bloqueada';
-      h += '<li><button type="button" class="nivel" data-estado="' + estado + '" data-act="tradEtapa" data-i="' + i + '"' + (lib ? '' : ' disabled') + '>' +
-        '<span class="nivel-nome">' + esc(L('etapa') + ' ' + (i + 1) + ': ' + et.titulo) + '</span>' +
-        '<span class="nivel-meta">' + esc(et.descricao) + ' (' + esc(et.fonte || '') + ')</span>' +
-        '<span class="nivel-meta">' + n + ' ' + esc(L('perguntas')) + '. ' + esc(L('meta', { n: minimoAprovacao(n, c.aprovacao) })) + '</span>' +
-        '<span class="nivel-st">' + esc(ok ? L('aprovada') : lib ? L('disponivel') : L('bloqueada')) + (mb ? ' \u2014 ' + esc(L('melhor', { a: mb, t: n })) : '') + '</span></button></li>';
+      var rot = L('etapa') + ' ' + (i + 1) + ': ' + et.titulo + '. ' + (ok ? L('aprovada') : lib ? L('disponivel') : L('bloqueada')) + (mb ? ' \u2014 ' + L('melhor', { a: mb, t: n }) : '');
+      h += '<li class="trilha-li" style="--dx:' + DX[i % DX.length] + 'px">';
+      if (estado === 'disponivel') h += '<div class="balao">' + esc(L('comecar')) + '<small>' + n + ' ' + esc(L('perguntas')) + '. ' + esc(L('meta', { n: minimoAprovacao(n, c.aprovacao) })) + '</small></div>';
+      h += '<button type="button" class="no-trilha" data-estado="' + estado + '" data-act="tradEtapa" data-i="' + i + '"' + (lib ? '' : ' disabled') + ' aria-label="' + esc(rot) + '" title="' + esc(et.descricao || '') + '">' + ICO[estado] + '</button>' +
+        '<span class="no-tit" aria-hidden="true">' + esc(L('etapa') + ' ' + (i + 1)) + '<small>' + esc(et.titulo) + (mb ? ' \u00b7 ' + mb + '/' + n : '') + '</small></span></li>';
     });
     h += '</ol><p class="apoio rodape-pesquisa">' + esc(c.rodape || '') + '</p>';
     return h;

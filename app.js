@@ -124,7 +124,7 @@
   // Awozito: só Babalawo (e o admin). Quem ainda não tem grau não fica bloqueado.
   function podeAwozito() {
     var g = S.perfil && S.perfil.grau;
-    return !g || g === 'babalawo' || !!S.isAdmin;
+    return g === 'babalawo' || !!S.isAdmin;  // so Babalawo (e admin): sem grau tambem fica de fora
   }
   function go(view) {
     if (view === 'lobby' && S.auth && S.auth.status === 'approved' && S.perfil && !podeAwozito()) view = 'tradicao';
@@ -136,6 +136,13 @@
     renderNav();
     renderMain(mudouTela);
   }
+  function chamaHtml() {
+    var st = GR.statusConstancia(S.extras && S.extras.constancia, GR.hojeSP());
+    if (!st.atual) return '';
+    var cor = st.estudouHoje ? '#f5c518' : '#9fb8ad';
+    return '<span class="chama" role="img" aria-label="' + esc(tt('gam.diasSeguidos', { n: st.atual })) + '" title="' + esc(tt('gam.diasSeguidos', { n: st.atual })) + '" style="display:inline-flex;align-items:center;gap:.25rem;font-weight:700;color:' + cor + '">' +
+      '<svg width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-3 1-6 1-9z" fill="' + cor + '"/></svg>' + st.atual + '</span>';
+  }
   function renderTopo() {
     var topo = $('#topo');
     var jogando = S.view === 'quiz' || S.view === 'tradquiz';
@@ -145,9 +152,10 @@
       return '<button type="button" class="bandeira" data-act="idioma" data-lang="' + l + '" aria-label="' + esc(NOMES_IDIOMA[l]) +
         '" aria-pressed="' + (S.lang === l) + '" title="' + esc(NOMES_IDIOMA[l]) + '">' + BANDEIRAS[l] + '</button>';
     }).join('');
-    topo.innerHTML = '<div class="topo-in"><div class="marca"><span class="marca-nome">' + esc(window.t('app.nome')) +
-      '</span><span class="marca-sub">' + esc(window.t('app.subtitulo')) + '</span></div>' +
-      '<div class="idiomas" role="group" aria-label="' + esc(window.t('app.idioma')) + '">' + bs + '</div></div>';
+    topo.innerHTML = '<div class="topo-in"><div class="marca-lin" style="display:flex;align-items:center;gap:.65rem;min-width:0"><img src="icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none"><div class="marca"><span class="marca-nome">' + esc(window.t('app.nome')) +
+      '</span><span class="marca-sub">' + esc(window.t('app.subtitulo')) + '</span></div></div>' +
+      '<div style="display:flex;align-items:center;gap:.6rem;flex:none">' + chamaHtml() +
+      '<div class="idiomas" role="group" aria-label="' + esc(window.t('app.idioma')) + '">' + bs + '</div></div></div>';
     $('#pular').textContent = window.t('app.pular');
   }
   var VIEWS_COM_NAV = ['lobby', 'tradicao', 'tradres', 'ranking', 'perfil', 'admin', 'resultado', 'estudo'];
@@ -550,6 +558,7 @@
       try {
         var x = window.DB.registrarSessaoExtras(S.uid, res.c);
         if (x && x.extras) S.extras = x.extras;
+        res.seq = x;
       } catch (e) { /* extras são opcionais */ }
     }
     if (res.tipo === 'revisao') { res.salvo = 'ok'; if (S.view === 'resultado') renderMain(false); return; }
@@ -598,6 +607,7 @@
     if (r.eventos && r.eventos.tituloNovo) h += '<p class="selo">' + esc(tt('resultado.tituloConquistado', { titulo: rotuloTitulo(r.eventos.tituloNovo) })) + '</p>';
     if (r.eventos && r.eventos.recorde && r.tipo === 'nivel') h += '<p class="selo">' + esc(window.t('resultado.novoRecorde')) + '</p>';
     (r.medalhasNovas || []).forEach(function (id) { h += '<p class="selo">' + esc(tt('resultado.novaMedalha', { nome: medalhaNome(id) })) + '</p>'; });
+    if (r.seq && r.seq.contouHoje) h += '<p class="selo">' + esc(tt('gam.diasSeguidos', { n: r.seq.constancia.atual })) + '</p>';
     if (r.salvo === 'salvando') h += '<p class="apoio" role="status">' + esc(window.t('resultado.salvando')) + '</p>';
     if (r.salvo === 'erro') h += '<p class="erro" role="alert">' + esc(window.t('resultado.erroSalvar')) + ' ' + esc(erroTxt(r.erroSalvar || 'erros.generico')) + '</p><button type="button" class="btn btn-sec" data-act="salvarDeNovo">' + esc(window.t('app.tentarNovamente')) + '</button>';
     h += '<div class="acoes">';
@@ -614,7 +624,12 @@
   function carregarRanking() {
     S.rank.estado = 'carregando'; renderMain(false);
     window.DB.listarRanking({ limite: 500 }).then(function (r) {
-      if (r && r.ok) { S.rank = { estado: 'ok', linhas: r.linhas || [], erro: '' }; }
+      if (r && r.ok) {
+        // Ranking do Awozito: so Babalawo (ou o proprio admin). O grau vem no nome de exibicao "Nome — Grau — ODÚ".
+        var rotBaba = (GR.GRAUS && GR.GRAUS.babalawo) || 'Babalawo';
+        var so = (r.linhas || []).filter(function (l) { return l.uid === S.uid || String(l.nomeExibicao || '').split(' \u2014 ')[1] === rotBaba; });
+        S.rank = { estado: 'ok', linhas: so, erro: '' };
+      }
       else S.rank = { estado: 'erro', linhas: [], erro: erroTxt((r && r.erro) || 'erros.generico') };
       if (S.view === 'ranking') renderMain(false);
     });
@@ -905,7 +920,7 @@
   };
 
   /* ------------------------------------------------------------------ eventos globais */
-  window.Tradicao.init({ S: S, esc: esc, t: function (k) { return window.t(k); }, render: render, go: go, nomeExibicao: window.GameRules ? window.GameRules.nomeExibicao : function (n) { return n; } });
+  window.Tradicao.init({ S: S, esc: esc, t: function (k) { return window.t(k); }, render: render, go: go, registrarEstudo: function (n) { var x = window.DB.registrarSessaoExtras(S.uid, { apresentadas: n }); if (x && x.extras) S.extras = x.extras; return x; }, nomeExibicao: window.GameRules ? window.GameRules.nomeExibicao : function (n) { return n; } });
   document.addEventListener('click', function (ev) {
     var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
     if (!el || el.disabled) return;

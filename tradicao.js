@@ -58,7 +58,7 @@
       fonte: 'Fonte', resAprov: 'Etapa concluída!', resReprov: 'Quase lá. Releia a explicação e tente de novo.', acertos: '{a} de {t} acertos', precisa: 'Para passar: {n} acertos.',
       salvando: 'Salvando...', erroSalvar: 'Não foi possível salvar o resultado.', proxima: 'Próxima etapa', voltar: 'Voltar às etapas', verRanking: 'Ver ranking', semFoto: '',
       rankTitulo: 'Ranking da Tradição', rankVazio: 'Ninguém jogou ainda.', rankPontos: '{n} pontos', rankEtapas: '{n} etapas', ultima: 'Última jogada: {a}/{t}', voce: 'você',
-      abaAwo: 'Awozito', abaTrad: 'Tradição', atualizar: 'Atualizar',
+      abaAwo: 'Jogo dos ODÚs', abaTrad: 'Tradição', atualizar: 'Atualizar',
       admTitulo: 'Perguntas da Tradição', admVersao: 'No ar: versão {v}, {n} perguntas.', admNada: 'Nenhuma pergunta publicada ainda.', admArquivo: 'Arquivo de perguntas (.json)',
       admEnviar: 'Publicar perguntas', admOk: 'Perguntas publicadas.', admErro: 'Não foi possível publicar. Confira o arquivo.', admEscolha: 'Escolha o arquivo primeiro.'
     },
@@ -71,7 +71,7 @@
       fonte: 'Fuente', resAprov: '¡Etapa completada!', resReprov: 'Casi. Relee la explicación e inténtalo de nuevo.', acertos: '{a} de {t} aciertos', precisa: 'Para pasar: {n} aciertos.',
       salvando: 'Guardando...', erroSalvar: 'No se pudo guardar el resultado.', proxima: 'Siguiente etapa', voltar: 'Volver a las etapas', verRanking: 'Ver ranking', semFoto: '',
       rankTitulo: 'Ranking de la Tradición', rankVazio: 'Nadie ha jugado aún.', rankPontos: '{n} puntos', rankEtapas: '{n} etapas', ultima: 'Última jugada: {a}/{t}', voce: 'tú',
-      abaAwo: 'Awozito', abaTrad: 'Tradición', atualizar: 'Actualizar',
+      abaAwo: 'Juego de ODÚs', abaTrad: 'Tradición', atualizar: 'Actualizar',
       admTitulo: 'Preguntas de la Tradición', admVersao: 'Publicado: versión {v}, {n} preguntas.', admNada: 'Ninguna pregunta publicada aún.', admArquivo: 'Archivo de preguntas (.json)',
       admEnviar: 'Publicar preguntas', admOk: 'Preguntas publicadas.', admErro: 'No se pudo publicar. Revisa el archivo.', admEscolha: 'Elige el archivo primero.'
     },
@@ -84,7 +84,7 @@
       fonte: 'Source', resAprov: 'Stage completed!', resReprov: 'Almost there. Reread the explanation and try again.', acertos: '{a} of {t} correct', precisa: 'To pass: {n} correct.',
       salvando: 'Saving...', erroSalvar: 'Could not save the result.', proxima: 'Next stage', voltar: 'Back to stages', verRanking: 'See ranking', semFoto: '',
       rankTitulo: 'Tradition ranking', rankVazio: 'Nobody has played yet.', rankPontos: '{n} points', rankEtapas: '{n} stages', ultima: 'Last game: {a}/{t}', voce: 'you',
-      abaAwo: 'Awozito', abaTrad: 'Tradition', atualizar: 'Refresh',
+      abaAwo: 'ODÙ Game', abaTrad: 'Tradition', atualizar: 'Refresh',
       admTitulo: 'Tradition questions', admVersao: 'Live: version {v}, {n} questions.', admNada: 'No questions published yet.', admArquivo: 'Questions file (.json)',
       admEnviar: 'Publish questions', admOk: 'Questions published.', admErro: 'Could not publish. Check the file.', admEscolha: 'Choose the file first.'
     }
@@ -219,6 +219,7 @@
     var h = '<section class="res ' + (ok ? 'res-ok' : 'res-falha') + '"><h1>' + esc(ok ? L('resAprov') : L('resReprov')) + '</h1>' +
       '<p class="res-num" aria-label="' + esc(L('acertos', { a: r.acertos, t: r.total })) + '">' + r.acertos + '<span>/' + r.total + '</span></p>';
     if (!ok) h += '<p class="res-sub">' + esc(L('precisa', { n: minimoAprovacao(r.total, c.aprovacao) })) + '</p>';
+    if (r.seq && r.seq.contouHoje) h += '<p class="selo">' + esc(C.t('gam.diasSeguidos').replace('{n}', r.seq.constancia.atual)) + '</p>';
     if (r.salvo === 'salvando') h += '<p class="apoio" role="status">' + esc(L('salvando')) + '</p>';
     if (r.salvo === 'erro') h += '<p class="erro" role="alert">' + esc(L('erroSalvar')) + ' ' + esc(r.erroTxt || '') + '</p><button type="button" class="btn btn-sec" data-act="tradSalvarDeNovo">' + esc(L('tentar')) + '</button>';
     h += '<div class="acoes">';
@@ -288,6 +289,7 @@
       if (p.idx < p.perguntas.length) { C.render(false); return; }
       var c = T.conteudo, total = p.perguntas.length;
       var res = { etapa: p.etapa, acertos: p.acertos, total: total, aprovado: etapaAprovada(p.acertos, total, c.aprovacao), salvo: 'idle' };
+      try { var sq = C.registrarEstudo && C.registrarEstudo(total); if (sq) res.seq = sq; } catch (e) { /* constância é opcional */ }
       T.res = res; T.play = null; C.go('tradres'); salvar(res);
     },
     tradSair: function () {
